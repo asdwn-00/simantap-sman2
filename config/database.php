@@ -43,6 +43,22 @@ return [
             ]) : [],
         ],
 
+        // Koneksi kedua: Data Warehouse OLAP (hasil ETL Pentaho), hanya untuk dibaca dashboard.
+        // Nilai host, port, username, dan password ikut koneksi 'mysql' kalau tidak diisi khusus di .env.
+        'olap' => [
+            'driver' => 'mysql',
+            'host' => env('DB_OLAP_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('DB_OLAP_PORT', env('DB_PORT', '3306')),
+            'database' => env('DB_OLAP_DATABASE', 'dw_simantap_olap'),
+            'username' => env('DB_OLAP_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('DB_OLAP_PASSWORD', env('DB_PASSWORD', '')),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),

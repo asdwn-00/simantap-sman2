@@ -6,12 +6,19 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InventarisController;
 use App\Http\Controllers\KonfirmasiController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\OlapController;
 use App\Http\Controllers\PenugasanController;
+use App\Http\Controllers\RekapitulasiController;
 use App\Http\Controllers\TransparansiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TransparansiController::class, 'index'])->name('transparansi.index');
 Route::get('/transparansi/{laporan}', [TransparansiController::class, 'show'])->name('transparansi.show');
+
+// Uji koneksi Data Warehouse OLAP, hanya di lingkungan lokal.
+if (app()->environment('local')) {
+    Route::get('/olap-test', [OlapController::class, 'test'])->name('olap.test');
+}
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
@@ -19,6 +26,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth.peng
 
 Route::middleware('auth.pengguna')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Dashboard OLAP (Strategic Information A3, C1, B1, D2), khusus Koordinator Sarpras.
+    Route::get('/rekapitulasi', [RekapitulasiController::class, 'index'])->name('rekapitulasi.index');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
