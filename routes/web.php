@@ -7,6 +7,7 @@ use App\Http\Controllers\InventarisController;
 use App\Http\Controllers\KonfirmasiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\OlapController;
+use App\Http\Controllers\OverviewController;
 use App\Http\Controllers\PenugasanController;
 use App\Http\Controllers\RekapitulasiController;
 use App\Http\Controllers\TransparansiController;
@@ -29,6 +30,9 @@ Route::middleware('auth.pengguna')->group(function () {
 
     // Dashboard OLAP (Strategic Information A3, C1, B1, D2), khusus Koordinator Sarpras.
     Route::get('/rekapitulasi', [RekapitulasiController::class, 'index'])->name('rekapitulasi.index');
+
+    // Dashboard OLAP versi ringkas: filter bertingkat (slice/dice, drill-down, roll-up), khusus Koordinator.
+    Route::get('/overview', [OverviewController::class, 'index'])->name('overview.index');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');

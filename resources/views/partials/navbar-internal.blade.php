@@ -29,6 +29,13 @@
                 {{-- Menu dashboard OLAP, hanya tampil untuk Koordinator Sarpras --}}
                 @if ($akunNavbar->isKoordinator())
                     <a
+                        href="{{ route('overview.index') }}"
+                        class="{{ request()->routeIs('overview.*') ? 'is-active' : '' }}"
+                    >
+                        Overview
+                    </a>
+
+                    <a
                         href="{{ route('rekapitulasi.index') }}"
                         class="{{ request()->routeIs('rekapitulasi.*') ? 'is-active' : '' }}"
                     >
