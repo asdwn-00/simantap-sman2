@@ -19,27 +19,21 @@
             </div>
 
             <div class="simantap-menu">
+                {{-- Overview: beranda semua peran (dulu bernama "Dashboard") --}}
                 <a
-                    href="{{ route('dashboard') }}"
-                    class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}"
+                    href="{{ route('overview') }}"
+                    class="{{ request()->routeIs('overview') ? 'is-active' : '' }}"
                 >
-                    Dashboard
+                    Overview
                 </a>
 
-                {{-- Menu dashboard OLAP, hanya tampil untuk Koordinator Sarpras --}}
+                {{-- Dashboard OLAP Data Warehouse (dulu "Rekapitulasi"), hanya tampil untuk Koordinator Sarpras --}}
                 @if ($akunNavbar->isKoordinator())
                     <a
-                        href="{{ route('overview.index') }}"
-                        class="{{ request()->routeIs('overview.*') ? 'is-active' : '' }}"
+                        href="{{ route('dashboard') }}"
+                        class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}"
                     >
-                        Overview
-                    </a>
-
-                    <a
-                        href="{{ route('rekapitulasi.index') }}"
-                        class="{{ request()->routeIs('rekapitulasi.*') ? 'is-active' : '' }}"
-                    >
-                        Rekapitulasi
+                        Dashboard
                     </a>
                 @endif
 

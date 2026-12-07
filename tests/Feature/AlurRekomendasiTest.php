@@ -78,7 +78,7 @@ class AlurRekomendasiTest extends TestCase
         $this->post('/penugasan/'.$id.'/pemeriksaan', ['petugas_id' => 5])->assertUnprocessable();
         $this->get('/penugasan')->assertOk()->assertSee('Revisi');
         $this->sebagai(4);
-        $this->get('/dashboard')->assertOk()->assertSee('Perlu Revisi');
+        $this->get('/overview')->assertOk()->assertSee('Perlu Revisi');
         $this->get('/laporan?cari=LAP-'.$id)->assertOk()->assertSee('Periksa konektor dahulu')->assertSee('Komponen utama rusak')->assertSee('Komponen tidak dapat diperbaiki.');
         $this->post(route('laporan.isi-pemeriksaan', $p), ['temuan' => 'Konektor longgar', 'rekomendasi' => 'perbaikan'])->assertRedirect();
         $this->assertSame(1, Pemeriksaan::where('laporan_id', $id)->count());
@@ -120,10 +120,10 @@ class AlurRekomendasiTest extends TestCase
             $this->sebagai($akun);
             $this->get('/laporan/'.$l->laporan_id)->assertOk()->assertSee('Penggantian belum dapat dibiayai.');
             $this->get('/laporan?status=dihentikan')->assertOk()->assertSee('Penggantian belum dapat dibiayai.');
-            $this->get('/dashboard')->assertOk()->assertSee('Laporan dihentikan: 1');
+            $this->get('/overview')->assertOk()->assertSee('Laporan dihentikan: 1');
         }
         $this->sebagai(1);
-        $this->get('/dashboard')->assertViewHas('laporanTerbuka', 2)->assertViewHas('laporanSelesai', 0);
+        $this->get('/overview')->assertViewHas('laporanTerbuka', 2)->assertViewHas('laporanSelesai', 0);
         $this->sebagai(4);
         $this->post(route('dana.store'), ['pemeriksaan_id' => $p->pemeriksaan_id, 'rincian_kebutuhan' => 'Barang baru', 'estimasi_biaya' => 100])->assertSessionHasErrors('pemeriksaan_id', null, 'buatDana');
         $this->post(route('laporan.isi-pemeriksaan', $p), ['temuan' => 'Perbaikan', 'rekomendasi' => 'perbaikan'])->assertUnprocessable();
@@ -202,7 +202,7 @@ class AlurRekomendasiTest extends TestCase
     {
         foreach ([1, 4, 6] as $id) {
             $this->sebagai($id);
-            foreach (['/dashboard', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $url) {
+            foreach (['/overview', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $url) {
                 $this->get($url)->assertOk();
             }
         }

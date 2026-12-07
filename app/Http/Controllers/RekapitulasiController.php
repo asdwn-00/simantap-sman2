@@ -30,7 +30,7 @@ class RekapitulasiController extends Controller
 
         $olap = DB::connection('olap');
 
-        // ---------- L: fakta_laporan (dipakai SI A3 dan C1) ----------
+        // ---------- L: fakta_laporan (dipakai SI S1 dan S2) ----------
         $laporan = $olap->table('fakta_laporan as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_lapor_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')
@@ -59,11 +59,11 @@ class RekapitulasiController extends Controller
                 'inv' => (int) $r->inv,
                 'st' => $r->st,
                 'pr' => $r->pr,
-                // null tetap null: artinya laporan belum selesai, dan C1 menyaringnya.
+                // null tetap null: artinya laporan belum selesai, dan S2 menyaringnya.
                 'jam' => $r->jam === null ? null : (float) $r->jam,
             ]);
 
-        // ---------- P: fakta_pengajuan_dana (dipakai SI B1) ----------
+        // ---------- P: fakta_pengajuan_dana (dipakai SI S3) ----------
         $pengajuan = $olap->table('fakta_pengajuan_dana as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_pengajuan_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')
@@ -95,7 +95,7 @@ class RekapitulasiController extends Controller
                 'ok' => (float) ($r->ok ?? 0),
             ]);
 
-        // ---------- T: fakta_tindak_lanjut (dipakai SI D2) ----------
+        // ---------- T: fakta_tindak_lanjut (dipakai SI S4) ----------
         $tindakLanjut = $olap->table('fakta_tindak_lanjut as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_mulai_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')

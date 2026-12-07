@@ -31,7 +31,7 @@ class SimantapTest extends TestCase
     {
         $cases = [];
         foreach ([1, 4, 6] as $id) {
-            foreach (['/', '/dashboard', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $page) {
+            foreach (['/', '/overview', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $page) {
                 $cases["$id $page"] = [$id, $page];
             }
         }
@@ -49,7 +49,7 @@ class SimantapTest extends TestCase
     public function test_guests_login_and_public_privacy(): void
     {
         $home = $this->get('/')->assertOk()->assertSee('images/smada-pic.png', false)->assertSee('Login Sistem');
-        foreach (['/dashboard', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $url) {
+        foreach (['/overview', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana'] as $url) {
             $home->assertDontSee('href="'.url($url).'"', false);
         }
         $this->assertFileExists(public_path('images/smada-pic.png'));
@@ -57,7 +57,7 @@ class SimantapTest extends TestCase
             $this->get($url)->assertOk();
         }
         $this->get('/transparansi/4')->assertDontSee('example.test')->assertDontSee('4.500.000')->assertDontSee('Pembelian satu unit');
-        foreach (['/dashboard', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana', '/laporan/1'] as $url) {
+        foreach (['/overview', '/laporan', '/penugasan', '/inventaris', '/pengajuan-dana', '/laporan/1'] as $url) {
             $this->get($url)->assertRedirect('/login');
         }
         $this->get('/inventaris')->assertRedirect('/login');
@@ -163,7 +163,7 @@ class SimantapTest extends TestCase
         $this->loginAs(6);
         $this->put('/laporan/6/tutup')->assertUnprocessable();
         $this->loginAs(5);
-        $this->get('/dashboard')->assertOk()->assertSee('Konfirmasi Hasil');
+        $this->get('/overview')->assertOk()->assertSee('Konfirmasi Hasil');
         $this->post('/konfirmasi/2', ['hasil_konfirmasi' => 'sesuai'])->assertRedirect();
         $this->post('/konfirmasi/2', ['hasil_konfirmasi' => 'sesuai'])->assertUnprocessable();
         $this->loginAs(6);
