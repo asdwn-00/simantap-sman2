@@ -44,7 +44,14 @@
     display: flex;
     align-items: center;
     gap: 24px;
-    flex-shrink: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.simantap-navbar .simantap-menu::-webkit-scrollbar {
+    display: none;
 }
 
 .simantap-navbar .simantap-menu a {
@@ -74,7 +81,8 @@
     align-items: center;
     gap: 12px;
     min-width: 0;
-    max-width: 320px;
+    max-width: 460px;
+    flex-shrink: 0;
     padding: 6px 12px;
     border: 1px solid #F3F4F6;
     border-radius: 999px;
@@ -102,7 +110,9 @@
     font-size: 14px;
     font-weight: 700;
     line-height: 20px;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .simantap-navbar .simantap-logout-form {
@@ -127,4 +137,28 @@
 
 .simantap-navbar .simantap-logout:hover {
     color: #B91C1C;
+}
+
+/* Layar sempit: nama akun disingkat, lalu disembunyikan; menu pindah ke baris kedua dan bisa digeser. */
+@media (max-width: 1200px) {
+    .simantap-navbar .simantap-akun { max-width: 220px; }
+}
+
+@media (max-width: 900px) {
+    .simantap-navbar .simantap-nama { display: none; }
+}
+
+@media (max-width: 700px) {
+    .simantap-navbar .simantap-navbar-inner {
+        height: auto;
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding: 12px 16px 0;
+    }
+    .simantap-navbar .simantap-menu {
+        order: 3;
+        flex-basis: 100%;
+        gap: 20px;
+        padding-bottom: 8px;
+    }
 }

@@ -73,7 +73,7 @@
                     ) }}
                 </div>
 
-                <span class="simantap-nama">
+                <span class="simantap-nama" title="{{ $akunNavbar->nama }} ({{ $roleNavbar }})">
                     {{ $akunNavbar->nama }} ({{ $roleNavbar }})
                 </span>
 
