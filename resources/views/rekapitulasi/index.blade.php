@@ -239,25 +239,24 @@ main.wrap>.hero:first-child{margin-top:28px}
   </div>
 
   <!-- KONTEKS OPERASIONAL -->
-  <div class="sec-h" id="ringkasan"><h2>Gambaran Umum Laporan</h2><span>Sumber fakta_laporan, <span id="secRange"></span></span></div>
+  <div class="sec-h" id="ringkasan"><h2>Gambaran Umum</h2></div>
   <div class="grid">
     <div class="card c7">
       <h3>Laporan masuk per bulan</h3><p class="sub">Jumlah laporan kerusakan yang masuk setiap bulan, dihitung dari tanggal laporan dibuat (<span id="trRange"></span>).</p>
       <div class="cv" style="height:250px"><canvas id="cTrend" role="img" aria-label="Grafik garis jumlah laporan per bulan"></canvas></div>
     </div>
     <div class="card c5">
-      <h3>Laporan per kategori barang</h3><p class="sub">Angka di ujung batang adalah <b>jumlah laporan</b>, bukan jumlah unit barang. Satu unit yang dilaporkan 3 kali dihitung 3 laporan.</p>
+      <h3>Laporan per kategori barang</h3><p class="sub">Label di bar chart adalah <b>jumlah laporan</b>, bukan jumlah unit barang.</p>
       <div class="cv" style="height:250px"><canvas id="cKat" role="img" aria-label="Grafik batang laporan per kategori"></canvas></div>
     </div>
     <div class="card c12">
-      <h3>Posisi status laporan</h3><p class="sub">Tahap setiap laporan di alur sistem SIMANTAP (masuk, diperiksa, disetujui, ditangani, lalu selesai atau dihentikan). Penilaian pelapor atas hasil perbaikan ditampilkan terpisah di S4.</p>
+      <h3>Status laporan</h3><p class="sub">Tahap setiap laporan di alur sistem SIMANTAP (masuk, diperiksa, disetujui, ditangani, lalu selesai atau dihentikan).</p>
       <div class="segbar" id="segLap"></div><div class="seglist" id="segLapL"></div>
     </div>
 
     <div class="card c12" id="heat">
-      <div class="q"><div class="t"><h3>Heatmap laporan per kategori dan semester</h3></div>
-        <div class="chips"><span class="chip gry">fakta_laporan</span></div></div>
-      <p class="sub">Jumlah laporan per kategori barang di setiap semester. Makin gelap warnanya, makin banyak laporannya. Tanda * berarti semester yang masih berjalan. Untuk memilah data, pakai filter di atas.</p>
+      <div class="q"><div class="t"><h3>Heatmap laporan per kategori dan semester</h3></div></div>
+      <p class="sub">Jumlah laporan per kategori barang di setiap semester. Makin gelap warnanya, makin banyak laporannya</p>
       <div class="hm" id="hm"></div>
       <div class="hmleg">sedikit <span class="hmg"></span> banyak</div>
     </div>
@@ -269,12 +268,11 @@ main.wrap>.hero:first-child{margin-top:28px}
 
     <!-- S1 -->
     <div class="card c12" id="s1">
-      <div class="q"><div class="t"><span class="badge">S1</span><h3>Unit barang mana yang rusak berulang kali?</h3></div>
-        <div class="chips"><span class="chip gry">fakta_laporan</span><span class="chip red" id="a3chip"></span></div></div>
-      <p class="sub">Angka menunjukkan berapa kali <b>unit yang sama</b> (dilihat dari nomor inventarisnya) dilaporkan rusak. Karena dihitung per unit, urutannya bisa berbeda dari grafik laporan per kategori.</p>
+      <div class="q"><div class="t"><span class="badge">S1</span><h3>Unit barang mana yang rusak berulang kali?</h3></div></div>
+      <p class="sub">Angka menunjukkan berapa kali <b>unit yang sama</b> dilaporkan rusak. Karena dihitung per unit, urutannya bisa berbeda dari grafik laporan per kategori.</p>
       <div class="grid" style="gap:22px">
         <div class="c7" style="min-width:0">
-          <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px">10 unit yang paling sering dilaporkan</p>
+          <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px">Unit yang paling sering dilaporkan</p>
           <div class="cv" id="topBox" style="height:340px"><canvas id="cTop" role="img" aria-label="10 unit barang paling sering dilaporkan"></canvas></div>
         </div>
         <div class="c5" style="min-width:0">
@@ -287,16 +285,15 @@ main.wrap>.hero:first-child{margin-top:28px}
 
     <!-- S2 -->
     <div class="card c12" id="s2">
-      <div class="q"><div class="t"><span class="badge">S2</span><h3>Berapa rata-rata lama laporan sampai selesai, dan apakah prioritas tinggi lebih cepat?</h3></div>
-        <div class="chips"><span class="chip gry">fakta_laporan</span></div></div>
+      <div class="q"><div class="t"><span class="badge">S2</span><h3>Berapa rata-rata lama laporan sampai selesai, dan apakah prioritas tinggi lebih cepat?</h3></div></div>
       <p class="sub"><b>Lama penyelesaian</b> adalah waktu dari laporan masuk sampai laporan ditutup, dalam hari. Hanya laporan yang sudah selesai yang dihitung. Laporan yang masih diproses atau dihentikan tidak ikut.</p>
-      <div class="range"><label for="tgt">Target waktu layanan</label><input type="range" id="tgt" min="1" max="30" step="1" value="7"><output id="tgtO">7 hari</output><span class="chips"><span class="chip grn" id="inT"></span></span></div>
+      <div class="range"><label for="tgt">Target waktu penyelesaian</label><input type="range" id="tgt" min="1" max="30" step="1" value="7"><output id="tgtO">7 hari</output></div>
       <div class="grid" style="gap:22px">
         <div class="c5" style="min-width:0">
           <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px">Rata-rata lama penyelesaian menurut prioritas (hari)</p>
           <div class="cv" style="height:190px"><canvas id="cPrio" role="img" aria-label="Rata-rata durasi penyelesaian per prioritas dibanding target"></canvas></div>
           <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin:18px 0 2px">Jumlah laporan menurut lama penyelesaian</p>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Dikelompokkan per minggu (7 hari). Lama penyelesaian dibulatkan ke atas ke hari penuh, misalnya 7,4 hari dihitung 8 hari dan masuk kelompok 8–14 hari.</p>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Dikelompokkan berdasarkan interval per 7 hari.</p>
           <div class="legend" style="margin-bottom:4px"><span><i style="background:var(--red)"></i>Tinggi</span><span><i style="background:var(--blue)"></i>Rendah</span></div>
           <div class="cv" style="height:170px"><canvas id="cHist" role="img" aria-label="Histogram durasi penyelesaian"></canvas></div>
         </div>
@@ -311,9 +308,8 @@ main.wrap>.hero:first-child{margin-top:28px}
 
     <!-- S3 -->
     <div class="card c12" id="s3">
-      <div class="q"><div class="t"><span class="badge">S3</span><h3>Berapa estimasi biaya yang disetujui per semester dan tahun ajaran?</h3></div>
-        <div class="chips"><span class="chip gry">fakta_pengajuan_dana</span><span class="chip grn" id="b1chip"></span></div></div>
-      <p class="sub">Total adalah jumlah selama <span id="b1Range"></span>, bukan per tahun. Rinciannya per semester atau per tahun ajaran ada di grafik. Hanya biaya yang sudah disetujui yang dihitung, pengajuan yang masih revisi atau baru diajukan tidak ikut.</p>
+      <div class="q"><div class="t"><span class="badge">S3</span><h3>Berapa estimasi biaya yang disetujui per semester dan tahun ajaran?</h3></div></div>
+      <p class="sub">Total adalah jumlah selama <span id="b1Range"></span>. Hanya biaya yang sudah disetujui yang dihitung, pengajuan yang masih revisi atau baru diajukan tidak ikut.</p>
       <div class="grid" style="gap:22px">
         <div class="c7" style="min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
@@ -334,8 +330,7 @@ main.wrap>.hero:first-child{margin-top:28px}
 
     <!-- S4 -->
     <div class="card c12" id="s4">
-      <div class="q"><div class="t"><span class="badge">S4</span><h3>Berapa persen tindak lanjut yang dikonfirmasi “masih bermasalah”?</h3></div>
-        <div class="chips"><span class="chip gry">fakta_tindak_lanjut</span><span class="chip" id="d2chip"></span></div></div>
+      <div class="q"><div class="t"><span class="badge">S4</span><h3>Berapa persen tindak lanjut yang dikonfirmasi “masih bermasalah”?</h3></div></div>
       <p class="sub">Setelah perbaikan selesai, pelapor menilai hasilnya <b>sesuai</b> atau <b>masih bermasalah</b>. Persentase dihitung dari tindak lanjut yang sudah dinilai pelapor.</p>
       <div class="grid" style="gap:22px">
         <div class="c4" style="min-width:0">
@@ -422,7 +417,7 @@ const P_target = {id:'targetLine',afterDatasetsDraw(ch){
   if(o.axis==='x'){ const px=x.getPixelForValue(o.value); if(px<a.left||px>a.right){ctx.restore();return;} ctx.moveTo(px,a.top); ctx.lineTo(px,a.bottom); lx=px; ly=a.top; }
   else { const py=y.getPixelForValue(o.value); if(py<a.top||py>a.bottom){ctx.restore();return;} ctx.moveTo(a.left,py); ctx.lineTo(a.right,py); lx=a.right; ly=py; }
   ctx.stroke(); ctx.setLineDash([]);
-  ctx.font = "700 11px Poppins"; const t = 'Target '+o.value+' hr'; const w = ctx.measureText(t).width+14;
+  ctx.font = "700 11px Poppins"; const t = 'Target '+o.value+' hari'; const w = ctx.measureText(t).width+14;
   let bx = o.axis==='x' ? Math.min(lx+4, a.right-w) : a.right-w, by = o.axis==='x' ? a.top-2 : ly-24;
   if(o.axis==='x') by = a.top-24;
   ctx.fillStyle = C.navy; ctx.beginPath(); ctx.roundRect(bx,by,w,19,6); ctx.fill();
@@ -438,7 +433,9 @@ const P_endLabels = {id:'endLabels',afterDatasetsDraw(ch){
     else { ctx.textAlign='left'; ctx.fillText(t,b.x+7,b.y); } });
   ctx.restore();
 }};
-const P_center = {id:'centerText',afterDraw(ch){
+// Teks tengah donat digambar tepat setelah potongan donat (afterDatasetsDraw), SEBELUM tooltip,
+// supaya tooltip yang berlatar putih menutupi teks ini dan tidak bertabrakan.
+const P_center = {id:'centerText',afterDatasetsDraw(ch){
   const o = ch.options.plugins.centerText; if(!o||o.big==null||ch.config.type!=='doughnut') return;
   const {ctx,chartArea:a} = ch; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; ctx.save();
   ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -486,10 +483,13 @@ charts.d2t = mk('cD2T',{type:'line',data:{labels:[],datasets:[{label:'% masih be
 const setH = (id,px)=>{ $(id).style.height = px+'px'; };
 
 // ---------- helpers ----------
-const seg = (barId, listId, items) => {
+// seg = bar bertumpuk + legenda. showPct=false berarti hanya jumlah yang ditampilkan, tanpa persen
+// (dipakai di S4 supaya tidak muncul persen "masih bermasalah" selain 7,6% dari yang sudah dinilai).
+const seg = (barId, listId, items, showPct = true) => {
   const tot = sum(items,i=>i.n);
-  $(barId).innerHTML = items.filter(i=>i.n>0).map(i=>`<div style="flex:${i.n};background:${i.c}" title="${i.l}: ${i.n} (${nf(pct(i.n,tot),1)}%)"></div>`).join('');
-  $(listId).innerHTML = items.map(i=>`<span><i style="background:${i.c}"></i>${i.l} <b>${nf(i.n)}</b> <small>(${tot?nf(pct(i.n,tot),1):0}%)</small></span>`).join('');
+  const p = n => showPct ? ` (${tot?nf(pct(n,tot),1):0}%)` : '';
+  $(barId).innerHTML = items.filter(i=>i.n>0).map(i=>`<div style="flex:${i.n};background:${i.c}" title="${i.l}: ${i.n}${p(i.n)}"></div>`).join('');
+  $(listId).innerHTML = items.map(i=>`<span><i style="background:${i.c}"></i>${i.l} <b>${nf(i.n)}</b>${showPct?` <small>${p(i.n).trim()}</small>`:''}</span>`).join('');
 };
 const durDays = r => r.jam/24;
 
@@ -538,9 +538,10 @@ function render(){
   const dh=avg(c.hi.map(durDays)), dl=avg(c.lo.map(durDays));
   $('k2s').innerHTML = `Tinggi <b>${dh==null?'–':nf(dh,1)}</b> · Rendah <b>${dl==null?'–':nf(dl,1)}</b> hari`;
   $('k3').textContent = rps(c.ok);
-  $('k3s').innerHTML = `<b>${c.est?nf(pct(c.ok,c.est),0):0}%</b> dari total estimasi ${rps(c.est)}<br>${rangeTxt(P)}`;
+  // Keterangan kartu S3: cukup rentang waktu data pengajuan dana, misalnya "Pada rentang Juli 2024 – Oktober 2026"
+  $('k3s').innerHTML = `Pada rentang ${rangeTxt(P)}`;
   $('k4').textContent = c.conf.length ? nf(pct(c.bad,c.conf.length),1)+'%' : '–';
-  $('k4s').innerHTML = `<b>${c.bad}</b> dari <b>${c.conf.length}</b> yang terkonfirmasi`;
+  $('k4s').innerHTML = `<b>${c.bad}</b> dari <b>${c.conf.length}</b> laporan yang sudah dikonfirmasi`;
 
   // --- Context: trend ---
   // Rentang bulan diambil dari data (bulan laporan pertama sampai terakhir), tidak lagi ditulis tetap.
@@ -555,7 +556,6 @@ function render(){
   charts.trend.update();
 
   // --- Context: kategori ---
-  $('secRange').textContent = rangeTxt(L);
   const kc = {}; L.forEach(r=>kc[r.kat]=(kc[r.kat]||0)+1);
   let ks = Object.entries(kc).sort((a,b)=>b[1]-a[1]); if(ks.length>7){const rest=ks.slice(7).reduce((x,y)=>x+y[1],0); ks=ks.slice(0,7).concat([['Lainnya',rest]]);}
   charts.kat.data.labels = ks.map(k=>k[0]); charts.kat.data.datasets[0].data = ks.map(k=>k[1]);
@@ -578,11 +578,10 @@ function render(){
   charts.top.update();
   const cand = c.units.filter(u=>u.n>=thr);
   $('a3tb').innerHTML = cand.length ? cand.map(u=>`<tr><td><b>${u.nama}</b><small>#${u.inv} · ${u.kat}</small></td><td class="n"><span class="st ${u.n>=5?'r':'a'}">${u.n}×</span></td><td>${dstr(u.last)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Tidak ada unit yang dilaporkan lebih dari sekali.</td></tr>';
-  $('a3chip').textContent = c.rep.length+' unit rusak lebih dari sekali';
   if(c.units.length){
     const mx = c.units[0].n, ties = c.units.filter(u=>u.n===mx);
-    $('a3i').innerHTML = `<div><b>${c.rep.length} unit</b> dilaporkan rusak lebih dari sekali. Yang paling sering adalah <b>${ties.slice(0,3).map(u=>u.nama+' #'+u.inv).join(' dan ')}</b> (${mx} kali).</div>`;
-  } else $('a3i').innerHTML = '<div>Tidak ada data laporan pada filter ini.</div>';
+    $('a3i').innerHTML = `<div><b>${c.rep.length} unit</b> dilaporkan rusak lebih dari sekali.</div>`;
+  } else $('a3i').innerHTML = '<div>Tidak ada data laporan.</div>';
 
   // --- S2 ---
   const tgt = S.tgt; $('tgtO').textContent = tgt+' hari';
@@ -591,7 +590,7 @@ function render(){
   charts.prio.data.datasets[0].ns = [c.hi.length,c.lo.length];
   charts.prio.options.plugins.targetLine.value = tgt;
   charts.prio.options.scales.x.suggestedMax = Math.max(30, Math.ceil(Math.max(dh||0,dl||0)/5)*5+5);
-  charts.prio.options.plugins.endLabels.labels = [dh==null?'–':nf(dh,1)+' hr · n='+c.hi.length, dl==null?'–':nf(dl,1)+' hr · n='+c.lo.length];
+  charts.prio.options.plugins.endLabels.labels = [dh==null?'–':nf(dh,1)+' hari', dl==null?'–':nf(dl,1)+' hari'];
   charts.prio.update();
   charts.dur.data.labels = AP.map(pl);
   const perP = (arr,p)=>{const [ta,sem]=p.split('|'); const a=arr.filter(r=>r.ta===ta&&r.sem===sem).map(durDays); return a.length?avg(a):null;};
@@ -604,11 +603,9 @@ function render(){
   const hh = Array(nW).fill(0), hl = Array(nW).fill(0); hiD.forEach(d=>hh[wk(d)]++); loD.forEach(d=>hl[wk(d)]++);
   charts.hist.data.labels = hh.map((_,w)=>(w*7+1)+'–'+(w*7+7));
   charts.hist.data.datasets[0].data = hh; charts.hist.data.datasets[1].data = hl; charts.hist.update();
-  const inT = c.sel.length ? pct(c.sel.filter(r=>durDays(r)<=tgt).length, c.sel.length) : null;
-  $('inT').textContent = inT==null ? '–' : nf(inT,0)+'% selesai ≤ '+tgt+' hari';
   if(dh!=null && dl!=null){
-    $('c1i').innerHTML = `<div>Prioritas tinggi selesai <b>${nf(Math.abs(dl-dh),1)} hari ${dl>=dh?'lebih cepat':'lebih lambat'}</b> daripada prioritas rendah (${nf(dh,1)} vs ${nf(dl,1)} hari).</div>`;
-  } else { $('c1i').innerHTML = '<div>Belum ada laporan selesai untuk kedua prioritas pada filter ini.</div>'; }
+    $('c1i').innerHTML = `<div>Prioritas tinggi selesai <b>${nf(Math.abs(dl-dh),1)} hari ${dl>=dh?'lebih cepat':'lebih lambat'}</b> daripada prioritas rendah.</div>`;
+  } else { $('c1i').innerHTML = '<div>Belum ada laporan selesai.</div>'; }
 
   // --- S3 ---
   let gl, gs;
@@ -631,7 +628,6 @@ function render(){
   charts.bk.data.labels = bks.map(e=>e[0]); charts.bk.data.datasets[0].data = bks.map(e=>e[1]);
   charts.bk.options.plugins.endLabels.labels = bks.map(e=>nf(e[1]/1e6,1)+' jt');
   setH('bkBox', Math.max(70, bks.length*28+10)); charts.bk.resize(); charts.bk.update();
-  $('b1chip').textContent = 'Total keseluruhan '+rp(c.ok);
   $('b1Range').textContent = rangeTxt(P);
   const okSem = AP.map(p=>sum(P.filter(r=>r.ta+'|'+r.sem===p),r=>r.ok)), iMx = okSem.indexOf(Math.max(...okSem));
   $('b1i').innerHTML = `<div>Total biaya disetujui <b>${rps(c.ok)}</b> selama ${rangeTxt(P)}${okSem.length>1&&okSem[iMx]>0?`, terbesar di <b>${pl(AP[iMx]).replace('*','')} (${rps(okSem[iMx])})</b>`:''}.</div>`;
@@ -653,13 +649,11 @@ function render(){
   const tl = {}; T.forEach(r=>{const k = r.st==='selesai' ? 'selesai|'+(r.hk==='sesuai'?'sesuai':r.hk==='masih_bermasalah'?'bermasalah':'belum') : r.st; tl[k]=(tl[k]||0)+1});
   seg('segTL','segTLL',[
     {l:'Selesai · sesuai',c:C.green,n:tl['selesai|sesuai']||0},{l:'Selesai · masih bermasalah',c:C.red,n:tl['selesai|bermasalah']||0},{l:'Selesai · belum dikonfirmasi',c:'#6ee7b7',n:tl['selesai|belum']||0},
-    {l:'Berjalan',c:C.blue,n:tl.berjalan||0},{l:'Ditugaskan',c:C.navy,n:tl.ditugaskan||0},{l:'Terkendala',c:C.amber,n:tl.terkendala||0},{l:'Dibatalkan',c:C.gray,n:tl.dibatalkan||0}]);
-  $('d2chip').textContent = c.conf.length ? nf(pct(c.bad,c.conf.length),1)+'% masih bermasalah' : 'Belum ada konfirmasi';
-  $('d2chip').className = 'chip '+(c.conf.length&&pct(c.bad,c.conf.length)>10?'red':'amb');
+    {l:'Berjalan',c:C.blue,n:tl.berjalan||0},{l:'Ditugaskan',c:C.navy,n:tl.ditugaskan||0},{l:'Terkendala',c:C.amber,n:tl.terkendala||0},{l:'Dibatalkan',c:C.gray,n:tl.dibatalkan||0}], false);
   if(c.conf.length){
     const worst = dks[0];
     $('d2i').innerHTML = `<div><b>${nf(pct(c.bad,c.conf.length),1)}%</b> (${c.bad} dari ${c.conf.length}) tindak lanjut masih bermasalah menurut pelapor${worst?`, tertinggi di kategori <b>${worst[0]} (${nf(worst[1],1)}%)</b>`:''}.</div>`;
-  } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi pada filter ini.</div>';
+  } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi.</div>';
 }
 
 // ---------- init controls ----------
