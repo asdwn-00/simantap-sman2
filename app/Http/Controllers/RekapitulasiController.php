@@ -70,6 +70,9 @@ class RekapitulasiController extends Controller
             ->join('dim_status_pengajuan as s', 's.status_pengajuan_key', '=', 'f.status_pengajuan_key')
             ->select([
                 'f.pengajuan_id as id',
+                // pm = pemeriksaan_id. Satu pemeriksaan = satu rantai pengajuan (versi awal + revisinya),
+                // dipakai JavaScript untuk mencari versi PERTAMA setiap pengajuan ("Biaya awal diajukan").
+                'f.pemeriksaan_id as pm',
                 'f.waktu_pengajuan_key as d',
                 'w.tahun_ajaran as ta',
                 'w.semester as sem',
@@ -83,6 +86,7 @@ class RekapitulasiController extends Controller
             ->get()
             ->map(fn ($r) => [
                 'id' => (int) $r->id,
+                'pm' => (int) $r->pm,
                 'd' => (int) $r->d,
                 'ta' => $r->ta,
                 'sem' => $r->sem,

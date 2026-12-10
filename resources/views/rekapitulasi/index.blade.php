@@ -308,15 +308,15 @@ main.wrap>.hero:first-child{margin-top:28px}
 
     <!-- S3 -->
     <div class="card c12" id="s3">
-      <div class="q"><div class="t"><span class="badge">S3</span><h3>Berapa estimasi biaya yang disetujui per semester dan tahun ajaran?</h3></div></div>
+      <div class="q"><div class="t"><span class="badge">S3</span><h3>Berapa total biaya yang disetujui per semester dan tahun ajaran?</h3></div></div>
       <p class="sub">Total adalah jumlah selama <span id="b1Range"></span>. Hanya biaya yang sudah disetujui yang dihitung, pengajuan yang masih revisi atau baru diajukan tidak ikut.</p>
       <div class="grid" style="gap:22px">
         <div class="c7" style="min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
-            <div class="legend" style="margin:0"><span><i style="background:var(--navy)"></i>Biaya disetujui</span><span><i style="background:#cbd5e1"></i>Estimasi diajukan</span></div>
+            <div class="legend" style="margin:0"><span><i style="background:var(--navy)"></i>Biaya disetujui</span><span><i style="background:#cbd5e1"></i>Biaya awal diajukan</span></div>
             <div class="seg" role="group" aria-label="Agregasi"><button class="on" data-g="sem">Per semester</button><button data-g="ta">Per tahun ajaran</button></div>
           </div>
-          <div class="cv" style="height:300px"><canvas id="cBiaya" role="img" aria-label="Biaya disetujui dan estimasi per periode"></canvas></div>
+          <div class="cv" style="height:300px"><canvas id="cBiaya" role="img" aria-label="Biaya disetujui dan biaya awal diajukan per periode"></canvas></div>
         </div>
         <div class="c5" style="min-width:0">
           <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px">Status pengajuan dana</p>
@@ -386,6 +386,16 @@ const pct = (a,b) => b ? a/b*100 : null;
 const ym = k => MONF[Math.floor(k/100)%100-1]+' '+Math.floor(k/10000);
 const rangeTxt = arr => { const ds = arr.map(r=>r.d).filter(d=>d<99990000); if(!ds.length) return '–';
   const a = Math.min(...ds), b = Math.max(...ds); return ym(a)===ym(b) ? ym(a) : ym(a)+' – '+ym(b); };
+
+// Versi PERTAMA setiap pengajuan dana. Satu pemeriksaan (pm) punya satu rantai pengajuan:
+// versi awal + versi revisinya. Versi pertama = pengajuan_id terkecil dalam rantai itu.
+// Dihitung dari seluruh data (D.P), bukan data yang sudah difilter, supaya tidak berubah karena filter.
+const firstIds = (() => {
+  const minId = {};
+  D.P.forEach(r => { if (!(r.pm in minId) || r.id < minId[r.pm]) minId[r.pm] = r.id; });
+  return new Set(Object.values(minId));
+})();
+const isFirst = r => firstIds.has(r.id);
 
 // ---------- periods ----------
 const real = r => r.ta !== 'Belum dimulai';
@@ -467,7 +477,7 @@ charts.hist = mk('cHist',{type:'bar',data:{labels:[],datasets:[
   options:{interaction:{mode:'index',intersect:false},scales:{x:axX({stacked:true,title:{display:true,text:'Lama penyelesaian (hari)',color:C.muted}}),y:axY({stacked:true,ticks:{precision:0},title:{display:true,text:'Jumlah laporan',color:C.muted}})},plugins:{tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y+' laporan'}}}}});
 charts.biaya = mk('cBiaya',{type:'bar',data:{labels:[],datasets:[
   {label:'Biaya disetujui',data:[],backgroundColor:C.navy,borderRadius:7,borderSkipped:false,barPercentage:.82,categoryPercentage:.7},
-  {label:'Estimasi diajukan',data:[],backgroundColor:C.slate,borderRadius:7,borderSkipped:false,barPercentage:.82,categoryPercentage:.7}]},
+  {label:'Biaya awal diajukan',data:[],backgroundColor:C.slate,borderRadius:7,borderSkipped:false,barPercentage:.82,categoryPercentage:.7}]},
   options:{layout:{padding:{top:20}},interaction:{mode:'index',intersect:false},scales:{x:axX(),y:axY({ticks:{callback:v=>v>=1e6?nf(v/1e6)+' jt':v}})},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+rp(c.parsed.y)}}}}});
 charts.dana = mk('cDana',{type:'doughnut',data:{labels:['Disetujui','Revisi','Diajukan'],datasets:[{data:[],backgroundColor:[C.green,C.amber,C.gray],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},
   options:{cutout:'68%',layout:{padding:4},plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,pointStyle:'rectRounded',boxWidth:9,boxHeight:9,padding:12,color:C.muted,generateLabels:ch=>ch.data.labels.map((l,i)=>({text:l+' · '+ch.data.datasets[0].data[i],fillStyle:ch.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',fontColor:C.muted,index:i,pointStyle:'rectRounded'}))}},centerText:{big:'0',small:'pengajuan'},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed+' pengajuan',afterLabel:c=>' '+rp(c.dataset.sums[c.dataIndex])+' diajukan'}}}}});
@@ -612,7 +622,9 @@ function render(){
   if(S.grp==='sem'){ gl = AP; gs = (arr,p)=>{const [ta,sem]=p.split('|'); return arr.filter(r=>r.ta===ta&&r.sem===sem)}; gl = AP.map(p=>({k:p,l:pl(p)})); }
   else { const tas=[...new Set(AP.map(p=>p.split('|')[0]))]; gl = tas.map(t=>({k:t,l:'TA '+t+(t===lastP.split('|')[0]?'*':'')})); }
   const sel2 = k => S.grp==='sem' ? (r=>r.ta+'|'+r.sem===k) : (r=>r.ta===k);
-  const okS = gl.map(g=>sum(P.filter(sel2(g.k)),r=>r.ok)), esS = gl.map(g=>sum(P.filter(sel2(g.k)),r=>r.est));
+  // okS = biaya disetujui. esS = biaya awal diajukan, yaitu estimasi versi pertama saja
+  // (versi revisi tidak ikut, supaya satu pengajuan tidak terhitung dua kali).
+  const okS = gl.map(g=>sum(P.filter(sel2(g.k)),r=>r.ok)), esS = gl.map(g=>sum(P.filter(r=>sel2(g.k)(r)&&isFirst(r)),r=>r.est));
   charts.biaya.data.labels = gl.map(g=>g.l);
   charts.biaya.data.datasets[0].data = okS; charts.biaya.data.datasets[1].data = esS;
   charts.biaya.options.plugins.endLabels.labels = okS.map(v=>v?nf(v/1e6,1)+' jt':'');
