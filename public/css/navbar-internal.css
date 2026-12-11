@@ -139,7 +139,7 @@
     color: #B91C1C;
 }
 
-/* Layar sempit: nama akun disingkat, lalu disembunyikan; menu pindah ke baris kedua dan bisa digeser. */
+/* Layar sempit */
 @media (max-width: 1200px) {
     .simantap-navbar .simantap-akun { max-width: 220px; }
 }

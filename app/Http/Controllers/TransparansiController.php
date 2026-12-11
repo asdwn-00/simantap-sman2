@@ -18,7 +18,7 @@ class TransparansiController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         if (Auth::guard('pengguna')->check()) {
-            return redirect()->route('overview'); // pengguna yang sudah login dibawa ke Overview
+            return redirect()->route('overview');
         }
 
         $laporan = DB::table('laporan_kerusakan as l')

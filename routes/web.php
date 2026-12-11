@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [TransparansiController::class, 'index'])->name('transparansi.index');
 Route::get('/transparansi/{laporan}', [TransparansiController::class, 'show'])->name('transparansi.show');
 
-// Uji koneksi Data Warehouse OLAP, hanya di lingkungan lokal.
+// Cek koneksi data warehouse (lokal)
 if (app()->environment('local')) {
     Route::get('/olap-test', [OlapController::class, 'test'])->name('olap.test');
 }
@@ -25,16 +25,10 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth.pengguna')->name('logout');
 
 Route::middleware('auth.pengguna')->group(function () {
-    // CATATAN NAMA (diganti 1 Des 2026):
-    // - "Overview"  = beranda operasional semua peran setelah login (dulu bernama "Dashboard").
-    //                 Kodenya tetap di DashboardController dan folder views/dashboard.
-    // - "Dashboard" = dashboard OLAP Data Warehouse, khusus Koordinator (dulu bernama "Rekapitulasi").
-    //                 Kodenya tetap di RekapitulasiController dan folder views/rekapitulasi.
-
-    // Overview: beranda setiap peran (PJ Lab, Petugas Sarpras, Koordinator).
+    // Beranda semua peran
     Route::get('/overview', [DashboardController::class, 'index'])->name('overview');
 
-    // Dashboard OLAP (Strategic Information S1, S2, S3, S4), khusus Koordinator Sarpras.
+    // Dashboard OLAP, khusus Koordinator
     Route::get('/dashboard', [RekapitulasiController::class, 'index'])->name('dashboard');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');

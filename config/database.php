@@ -43,8 +43,7 @@ return [
             ]) : [],
         ],
 
-        // Koneksi kedua: Data Warehouse OLAP (hasil ETL Pentaho), hanya untuk dibaca dashboard.
-        // Nilai host, port, username, dan password ikut koneksi 'mysql' kalau tidak diisi khusus di .env.
+        // Data warehouse hasil ETL Pentaho
         'olap' => [
             'driver' => 'mysql',
             'host' => env('DB_OLAP_HOST', env('DB_HOST', '127.0.0.1')),

@@ -4,16 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 
-/**
- * Membaca Data Warehouse OLAP (dw_simantap_olap) lewat koneksi 'olap'.
- * Database web (simantap_sql) tidak disentuh di sini.
- */
 class OlapController extends Controller
 {
-    /**
-     * Uji koneksi: jumlah baris tiap tabel + satu contoh query fakta x dimensi.
-     * Hanya aktif saat APP_ENV=local (lihat routes/web.php).
-     */
+    // Cek koneksi ke data warehouse
     public function test()
     {
         $olap = DB::connection('olap');
@@ -28,7 +21,6 @@ class OlapController extends Controller
             $jumlahBaris[$t] = $olap->table($t)->count();
         }
 
-        // Contoh roll-up: jumlah laporan kerusakan per semester & kategori barang.
         $laporanPerSemesterKategori = $olap->table('fakta_laporan as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_lapor_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')

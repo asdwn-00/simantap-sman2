@@ -1,15 +1,4 @@
-{{--
-    Halaman Dashboard (OLAP Data Warehouse) Koordinator Sarpras, URL /dashboard (dulu bernama "Rekapitulasi", /rekapitulasi).
-    Desain: SIMANTAP_Overview_Koordinator_Interaktif.html (versi interaktif).
-    Bagian Statistika Deskriptif dari desain asli sengaja dihapus (1 Des 2026) karena tidak menjawab strategic information S1, S2, S3, S4.
-    Data: RekapitulasiController (koneksi 'olap').
-    Perubahan dari file desain asli:
-    - font Poppins memakai Google Fonts (bukan base64), Chart.js 4.4.1 dari CDN (bukan ditempel),
-    - header contoh diganti navbar internal SIMANTAP,
-    - nama "Ratna" diganti nama pengguna yang login,
-    - data dummy 'const D' diganti data asli dari Data Warehouse ($dataDw).
-    Versi sebelumnya disimpan di index.blade.php.bak.
---}}
+{{-- Dashboard OLAP Koordinator Sarpras, data dari RekapitulasiController (koneksi olap) --}}
 <!doctype html>
 <html lang="id">
 <head>
@@ -164,7 +153,7 @@ td small{color:var(--muted);display:block;font-size:11.5px}
 @media(max-width:520px){.kpis{grid-template-columns:1fr}.filter select{min-width:0;width:100%}.filter label{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* ===================== TAMBAHAN: interaktivitas ===================== */
+/* ===== INTERAKSI ===== */
 main.wrap>.hero:first-child{margin-top:28px}
 /* tooltip bersama */
 .ptip{position:fixed;left:0;top:0;z-index:100;pointer-events:none;background:#fff;color:var(--text);border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.5;box-shadow:0 10px 30px rgba(43,72,133,.16);max-width:300px;opacity:0;transition:opacity .12s}
@@ -246,7 +235,7 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="cv" style="height:250px"><canvas id="cTrend" role="img" aria-label="Grafik garis jumlah laporan per bulan"></canvas></div>
     </div>
     <div class="card c5">
-      <h3>Laporan per kategori barang</h3><p class="sub">Label di bar chart adalah <b>jumlah laporan</b>, bukan jumlah unit barang.</p>
+      <h3>Laporan per kategori barang <span id="katKet" style="font-weight:500;color:var(--muted)"></span></h3><p class="sub">Label di bar chart adalah <b>jumlah laporan</b>, bukan jumlah unit barang.</p>
       <div class="cv" style="height:250px"><canvas id="cKat" role="img" aria-label="Grafik batang laporan per kategori"></canvas></div>
     </div>
     <div class="card c12">
@@ -314,15 +303,18 @@ main.wrap>.hero:first-child{margin-top:28px}
         <div class="c7" style="min-width:0">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
             <div class="legend" style="margin:0"><span><i style="background:var(--navy)"></i>Biaya disetujui</span><span><i style="background:#cbd5e1"></i>Biaya awal diajukan</span></div>
-            <div class="seg" role="group" aria-label="Agregasi"><button class="on" data-g="sem">Per semester</button><button data-g="ta">Per tahun ajaran</button></div>
+            <div class="seg" id="segGrp" role="group" aria-label="Agregasi"><button class="on" data-g="sem">Per semester</button><button data-g="ta">Per tahun ajaran</button></div>
           </div>
           <div class="cv" style="height:300px"><canvas id="cBiaya" role="img" aria-label="Biaya disetujui dan biaya awal diajukan per periode"></canvas></div>
         </div>
         <div class="c5" style="min-width:0">
           <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px">Status pengajuan dana</p>
           <div class="cv" style="height:150px"><canvas id="cDana" role="img" aria-label="Komposisi status pengajuan dana"></canvas></div>
-          <p style="font-size:12.5px;font-weight:700;color:var(--ink);margin:16px 0 8px">Biaya disetujui per kategori</p>
-          <div class="cv" style="height:140px" id="bkBox"><canvas id="cBK" role="img" aria-label="Biaya disetujui per kategori barang"></canvas></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 8px">
+            <p id="bkTitle" style="font-size:12.5px;font-weight:700;color:var(--ink)">Biaya disetujui per kategori</p>
+            <div class="seg" id="segBK" role="group" aria-label="Rincian biaya disetujui"><button class="on" data-v="kat">Per kategori</button><button data-v="barang">Per barang</button></div>
+          </div>
+          <div class="cv" style="height:140px" id="bkBox"><canvas id="cBK" role="img" aria-label="Biaya disetujui per kategori atau per barang"></canvas></div>
         </div>
       </div>
       <div class="insight" id="b1i"></div>
@@ -355,41 +347,38 @@ main.wrap>.hero:first-child{margin-top:28px}
   </div>
 </main>
 
-{{-- Chart.js 4.4.1, versi yang sama dengan desain asli --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 
-{{-- Data dari Data Warehouse, dikirim RekapitulasiController --}}
 <script>
 window.SIMANTAP_DW = @json($dataDw);
 window.SIMANTAP_NAMA = @json($pengguna->nama);
 </script>
 
-{{-- Blok verbatim: Blade tidak memproses isi skrip di bawah ini, jadi kode JS desain asli aman apa adanya --}}
 @verbatim
 <script>
 const _fonts = document.fonts ? Promise.all(['400','500','600','700','800'].map(w=>document.fonts.load(w+' 12px Poppins'))) : Promise.resolve();
 Promise.race([_fonts, new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{
 const D = window.SIMANTAP_DW; // L = laporan, P = pengajuan dana, T = tindak lanjut
 const $ = id => document.getElementById(id);
-const S = {ta:'all', sem:'all', kat:'all', thr:2, tgt:7, grp:'sem'}; // thr tetap 2 = definisi S1 "lebih dari sekali"
+const S = {ta:'all', sem:'all', kat:'all', thr:2, tgt:7, grp:'sem', bk:'kat'}; // state filter dan tampilan
 const C = {navy:'#2b4885', red:'#dc2626', blue:'#3b82f6', green:'#10b981', amber:'#f59e0b', slate:'#cbd5e1', grid:'#eef2f7', muted:'#64748b', ink:'#1e2f57', gray:'#94a3b8'};
 const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const MONF = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const nf = (n,d=0)=> Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const rp = v => 'Rp' + nf(Math.round(v));
 const rps = v => v>=1e9 ? 'Rp'+nf(v/1e9,2)+' M' : v>=1e6 ? 'Rp'+nf(v/1e6,1)+' jt' : rp(v);
+// label ringkas di ujung batang, misalnya 15,9 jt atau 85 rb
+const lblRp = v => v>=1e6 ? nf(v/1e6,1)+' jt' : v>=1e3 ? nf(v/1e3)+' rb' : nf(v);
 const dstr = k => { const s=String(k); return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4); };
 const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
 const sum = (a,f) => a.reduce((x,r)=>x+f(r),0);
 const pct = (a,b) => b ? a/b*100 : null;
-// Rentang bulan data, misalnya "Juli 2024 – Oktober 2026". 99991231 (belum dimulai) tidak ikut.
+// rentang bulan data, tanpa 99991231 (belum dimulai)
 const ym = k => MONF[Math.floor(k/100)%100-1]+' '+Math.floor(k/10000);
 const rangeTxt = arr => { const ds = arr.map(r=>r.d).filter(d=>d<99990000); if(!ds.length) return '–';
   const a = Math.min(...ds), b = Math.max(...ds); return ym(a)===ym(b) ? ym(a) : ym(a)+' – '+ym(b); };
 
-// Versi PERTAMA setiap pengajuan dana. Satu pemeriksaan (pm) punya satu rantai pengajuan:
-// versi awal + versi revisinya. Versi pertama = pengajuan_id terkecil dalam rantai itu.
-// Dihitung dari seluruh data (D.P), bukan data yang sudah difilter, supaya tidak berubah karena filter.
+// versi pertama tiap pengajuan = pengajuan_id terkecil per pemeriksaan
 const firstIds = (() => {
   const minId = {};
   D.P.forEach(r => { if (!(r.pm in minId) || r.id < minId[r.pm]) minId[r.pm] = r.id; });
@@ -397,7 +386,7 @@ const firstIds = (() => {
 })();
 const isFirst = r => firstIds.has(r.id);
 
-// ---------- periods ----------
+// ---------- periode ----------
 const real = r => r.ta !== 'Belum dimulai';
 const periodsAll = [...new Set(D.L.filter(real).map(r=>r.ta+'|'+r.sem))].sort((a,b)=>{const [ta,sa]=a.split('|'),[tb,sb]=b.split('|');return ta===tb?(sa==='Ganjil'?-1:1):(ta<tb?-1:1)});
 const lastP = periodsAll[periodsAll.length-1];
@@ -409,7 +398,7 @@ const KATS = [...new Set(D.L.map(r=>r.kat))].sort();
 const fR = r => (S.ta==='all'||r.ta===S.ta)&&(S.sem==='all'||r.sem===S.sem)&&(S.kat==='all'||r.kat===S.kat);
 const activeP = () => periodsAll.filter(p=>{const [ta,sem]=p.split('|');return (S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)});
 
-// ---------- chart plumbing ----------
+// ---------- chart ----------
 Chart.defaults.font.family = "'Poppins',system-ui,sans-serif";
 Chart.defaults.font.size = 11.5;
 Chart.defaults.color = C.muted;
@@ -443,8 +432,7 @@ const P_endLabels = {id:'endLabels',afterDatasetsDraw(ch){
     else { ctx.textAlign='left'; ctx.fillText(t,b.x+7,b.y); } });
   ctx.restore();
 }};
-// Teks tengah donat digambar tepat setelah potongan donat (afterDatasetsDraw), SEBELUM tooltip,
-// supaya tooltip yang berlatar putih menutupi teks ini dan tidak bertabrakan.
+// teks di tengah donat
 const P_center = {id:'centerText',afterDatasetsDraw(ch){
   const o = ch.options.plugins.centerText; if(!o||o.big==null||ch.config.type!=='doughnut') return;
   const {ctx,chartArea:a} = ch; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; ctx.save();
@@ -478,23 +466,21 @@ charts.hist = mk('cHist',{type:'bar',data:{labels:[],datasets:[
 charts.biaya = mk('cBiaya',{type:'bar',data:{labels:[],datasets:[
   {label:'Biaya disetujui',data:[],backgroundColor:C.navy,borderRadius:7,borderSkipped:false,barPercentage:.82,categoryPercentage:.7},
   {label:'Biaya awal diajukan',data:[],backgroundColor:C.slate,borderRadius:7,borderSkipped:false,barPercentage:.82,categoryPercentage:.7}]},
-  options:{layout:{padding:{top:20}},interaction:{mode:'index',intersect:false},scales:{x:axX(),y:axY({ticks:{callback:v=>v>=1e6?nf(v/1e6)+' jt':v}})},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+rp(c.parsed.y)}}}}});
+  options:{layout:{padding:{top:20}},interaction:{mode:'index',intersect:false},scales:{x:axX(),y:axY()},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+rp(c.parsed.y)}}}}});
 charts.dana = mk('cDana',{type:'doughnut',data:{labels:['Disetujui','Revisi','Diajukan'],datasets:[{data:[],backgroundColor:[C.green,C.amber,C.gray],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},
-  options:{cutout:'68%',layout:{padding:4},plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,pointStyle:'rectRounded',boxWidth:9,boxHeight:9,padding:12,color:C.muted,generateLabels:ch=>ch.data.labels.map((l,i)=>({text:l+' · '+ch.data.datasets[0].data[i],fillStyle:ch.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',fontColor:C.muted,index:i,pointStyle:'rectRounded'}))}},centerText:{big:'0',small:'pengajuan'},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed+' pengajuan',afterLabel:c=>' '+rp(c.dataset.sums[c.dataIndex])+' diajukan'}}}}});
+  options:{cutout:'68%',layout:{padding:4},plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,pointStyle:'rectRounded',boxWidth:9,boxHeight:9,padding:12,color:C.muted,generateLabels:ch=>ch.data.labels.map((l,i)=>({text:l+' · '+ch.data.datasets[0].data[i],fillStyle:ch.data.datasets[0].backgroundColor[i],strokeStyle:'#fff',fontColor:C.muted,index:i,pointStyle:'rectRounded'}))}},centerText:{big:'0',small:'pengajuan'},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed+' pengajuan'}}}}});
 charts.bk = mk('cBK',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:C.navy,borderRadius:6,borderSkipped:false,barPercentage:.7}]},
-  options:{indexAxis:'y',layout:{padding:{right:62}},scales:{x:axY({display:false}),y:axX({ticks:{color:'#334155'}})},plugins:{endLabels:{labels:[]},tooltip:{callbacks:{label:c=>' '+rp(c.parsed.x)}}}}});
+  options:{indexAxis:'y',layout:{padding:{right:62}},scales:{x:axY({display:false}),y:axX({ticks:{color:'#334155'}})},plugins:{endLabels:{labels:[]},tooltip:{callbacks:{label:c=>' '+rp(c.parsed.x),afterLabel:c=>' '+c.dataset.info[c.dataIndex]}}}}});
 charts.d2 = mk('cD2',{type:'doughnut',data:{labels:['Sesuai','Masih bermasalah'],datasets:[{data:[],backgroundColor:[C.green,C.red],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},
   options:{cutout:'70%',layout:{padding:4},plugins:{centerText:{big:'0%',small:'masih bermasalah'},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed+' tindak lanjut'}}}}});
 charts.d2k = mk('cD2K',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:C.red,borderRadius:6,borderSkipped:false,barPercentage:.7}]},
   options:{indexAxis:'y',layout:{padding:{right:56}},scales:{x:axY({ticks:{callback:v=>v+'%'}}),y:axX({ticks:{color:'#334155'}})},plugins:{endLabels:{labels:[]},tooltip:{callbacks:{label:c=>' '+nf(c.parsed.x,1)+'% masih bermasalah',afterLabel:c=>' '+c.dataset.ns[c.dataIndex]}}}}});
 charts.d2t = mk('cD2T',{type:'line',data:{labels:[],datasets:[{label:'% masih bermasalah',data:[],borderColor:C.red,backgroundColor:C.red,borderWidth:2.5,tension:.25,pointRadius:5,pointHoverRadius:7,pointBorderColor:'#fff',pointBorderWidth:2}]},
   options:{layout:{padding:{top:16,left:6,right:16}},scales:{x:axX(),y:axY({ticks:{callback:v=>v+'%'},suggestedMax:15})},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+nf(c.parsed.y,1)+'% masih bermasalah',afterLabel:c=>' '+c.dataset.ns[c.dataIndex]}}}}});
-// endLabels for line charts: use dataset 0 meta
 const setH = (id,px)=>{ $(id).style.height = px+'px'; };
 
 // ---------- helpers ----------
-// seg = bar bertumpuk + legenda. showPct=false berarti hanya jumlah yang ditampilkan, tanpa persen
-// (dipakai di S4 supaya tidak muncul persen "masih bermasalah" selain 7,6% dari yang sudah dinilai).
+// bar bertumpuk + legenda
 const seg = (barId, listId, items, showPct = true) => {
   const tot = sum(items,i=>i.n);
   const p = n => showPct ? ` (${tot?nf(pct(n,tot),1):0}%)` : '';
@@ -503,7 +489,7 @@ const seg = (barId, listId, items, showPct = true) => {
 };
 const durDays = r => r.jam/24;
 
-// ---------- compute (also used for verification) ----------
+// ---------- hitung ----------
 function calc(){
   const L = D.L.filter(fR), P = D.P.filter(fR), T = D.T.filter(fR);
   // S1
@@ -520,41 +506,28 @@ function calc(){
   return {L,P,T,units,rep,sel,hi,lo,ok,est,conf,bad};
 }
 
-function verifyRef(){
-  const sv = {...S}; S.ta='all';S.sem='all';S.kat='all';
-  const c = calc(); S.ta=sv.ta;S.sem=sv.sem;S.kat=sv.kat;
-  const chk = [
-    ['S1', c.rep.length===47], ['S2 tinggi', c.hi.length===155 && nf(avg(c.hi.map(durDays)),1)==='16,6'],
-    ['S2 rendah', c.lo.length===297 && nf(avg(c.lo.map(durDays)),1)==='21,9'],
-    ['S3', Math.round(c.ok)===104320000], ['S4', c.bad===37 && c.conf.length===490]];
-  return chk;
-}
-const REF = verifyRef();
-
 // ---------- render ----------
 function render(){
   const c = calc(); const {L,P,T} = c; const AP = activeP();
 
-  // hero + greeting
+  // sapaan
   const h = new Date().getHours();
   $('greet').textContent = 'Selamat '+(h<11?'Pagi':h<15?'Siang':h<18?'Sore':'Malam')+', '+window.SIMANTAP_NAMA+'!';
   const dAll = avg(c.sel.map(durDays));
   $('heroText').innerHTML = `Data <b>${nf(L.length)} laporan</b> kerusakan SIMANTAP, ${rangeTxt(L)}. Angka di semua bagian mengikuti filter di bawah.`;
 
-  // KPIs
+  // kartu S1-S4
   $('k1').innerHTML = nf(c.rep.length)+'<small>unit</small>';
   $('k1s').innerHTML = `dari <b>${nf(c.units.length)}</b> unit yang pernah dilaporkan`;
   $('k2').innerHTML = (dAll==null?'–':nf(dAll,1))+'<small>hari</small>';
   const dh=avg(c.hi.map(durDays)), dl=avg(c.lo.map(durDays));
   $('k2s').innerHTML = `Tinggi <b>${dh==null?'–':nf(dh,1)}</b> · Rendah <b>${dl==null?'–':nf(dl,1)}</b> hari`;
   $('k3').textContent = rps(c.ok);
-  // Keterangan kartu S3: cukup rentang waktu data pengajuan dana, misalnya "Pada rentang Juli 2024 – Oktober 2026"
   $('k3s').innerHTML = `Pada rentang ${rangeTxt(P)}`;
   $('k4').textContent = c.conf.length ? nf(pct(c.bad,c.conf.length),1)+'%' : '–';
   $('k4s').innerHTML = `<b>${c.bad}</b> dari <b>${c.conf.length}</b> laporan yang sudah dikonfirmasi`;
 
-  // --- Context: trend ---
-  // Rentang bulan diambil dari data (bulan laporan pertama sampai terakhir), tidak lagi ditulis tetap.
+  // --- tren bulanan ---
   const dL = D.L.filter(real).map(r=>Math.floor(r.d/100)), m0 = Math.min(...dL), m1 = Math.max(...dL);
   const months=[]; for(let y=Math.floor(m0/100);y<=Math.floor(m1/100);y++)for(let m=1;m<=12;m++){const ym=y*100+m; if(ym<m0||ym>m1)continue; const ta=m<=6?`${y-1}/${y}`:`${y}/${y+1}`, sem=m<=6?'Genap':'Ganjil';
     if((S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)) months.push(ym);}
@@ -565,13 +538,15 @@ function render(){
   charts.trend.data.datasets[0].full = months.map(ym=>MONF[ym%100-1]+' '+Math.floor(ym/100));
   charts.trend.update();
 
-  // --- Context: kategori ---
+  // --- laporan per kategori ---
   const kc = {}; L.forEach(r=>kc[r.kat]=(kc[r.kat]||0)+1);
-  let ks = Object.entries(kc).sort((a,b)=>b[1]-a[1]); if(ks.length>7){const rest=ks.slice(7).reduce((x,y)=>x+y[1],0); ks=ks.slice(0,7).concat([['Lainnya',rest]]);}
+  let ks = Object.entries(kc).sort((a,b)=>b[1]-a[1]);
+  $('katKet').textContent = ks.length>7 ? '(7 terbanyak)' : '';
+  ks = ks.slice(0,7);
   charts.kat.data.labels = ks.map(k=>k[0]); charts.kat.data.datasets[0].data = ks.map(k=>k[1]);
   charts.kat.options.plugins.endLabels.labels = ks.map(k=>nf(k[1])); charts.kat.update();
 
-  // --- Context: status laporan ---
+  // --- status laporan ---
   const stc = {}; L.forEach(r=>stc[r.st]=(stc[r.st]||0)+1);
   const stDef = [['selesai','Selesai',C.green],['dihentikan','Dihentikan',C.gray],['ditangani','Ditangani',C.blue],['disetujui','Disetujui',C.navy],['diperiksa','Diperiksa',C.amber],['masuk','Masuk','#7c3aed']];
   seg('segLap','segLapL',stDef.map(s=>({l:s[1],c:s[2],n:stc[s[0]]||0})));
@@ -607,8 +582,8 @@ function render(){
   charts.dur.data.datasets[0].data = AP.map(p=>perP(c.hi,p));
   charts.dur.data.datasets[1].data = AP.map(p=>perP(c.lo,p));
   charts.dur.options.plugins.targetLine.value = tgt; charts.dur.update();
-  // Lama penyelesaian dibulatkan ke atas ke hari penuh, lalu dikelompokkan per minggu: 1–7, 8–14, 15–21, ...
-  const wk = d => Math.max(0, Math.ceil(Math.ceil(d)/7)-1); // 7,4 hari -> 8 hari -> minggu ke-2 (8–14)
+  // histogram per minggu (1–7, 8–14, ...), durasi dibulatkan ke atas
+  const wk = d => Math.max(0, Math.ceil(Math.ceil(d)/7)-1);
   const nW = Math.max(1, ...c.sel.map(r=>wk(durDays(r))+1));
   const hh = Array(nW).fill(0), hl = Array(nW).fill(0); hiD.forEach(d=>hh[wk(d)]++); loD.forEach(d=>hl[wk(d)]++);
   charts.hist.data.labels = hh.map((_,w)=>(w*7+1)+'–'+(w*7+7));
@@ -618,27 +593,43 @@ function render(){
   } else { $('c1i').innerHTML = '<div>Belum ada laporan selesai.</div>'; }
 
   // --- S3 ---
+  // per tahun ajaran hanya tersedia kalau tahun ajaran dan semester tidak difilter
+  const bisaTA = S.ta==='all' && S.sem==='all';
+  $('segGrp').style.display = bisaTA ? '' : 'none';
+  const grp = bisaTA ? S.grp : 'sem';
   let gl, gs;
-  if(S.grp==='sem'){ gl = AP; gs = (arr,p)=>{const [ta,sem]=p.split('|'); return arr.filter(r=>r.ta===ta&&r.sem===sem)}; gl = AP.map(p=>({k:p,l:pl(p)})); }
+  if(grp==='sem'){ gl = AP; gs = (arr,p)=>{const [ta,sem]=p.split('|'); return arr.filter(r=>r.ta===ta&&r.sem===sem)}; gl = AP.map(p=>({k:p,l:pl(p)})); }
   else { const tas=[...new Set(AP.map(p=>p.split('|')[0]))]; gl = tas.map(t=>({k:t,l:'TA '+t+(t===lastP.split('|')[0]?'*':'')})); }
-  const sel2 = k => S.grp==='sem' ? (r=>r.ta+'|'+r.sem===k) : (r=>r.ta===k);
-  // okS = biaya disetujui. esS = biaya awal diajukan, yaitu estimasi versi pertama saja
-  // (versi revisi tidak ikut, supaya satu pengajuan tidak terhitung dua kali).
+  const sel2 = k => grp==='sem' ? (r=>r.ta+'|'+r.sem===k) : (r=>r.ta===k);
+  // biaya awal (esS) hanya dari versi pertama supaya revisi tidak terhitung dua kali
   const okS = gl.map(g=>sum(P.filter(sel2(g.k)),r=>r.ok)), esS = gl.map(g=>sum(P.filter(r=>sel2(g.k)(r)&&isFirst(r)),r=>r.est));
   charts.biaya.data.labels = gl.map(g=>g.l);
   charts.biaya.data.datasets[0].data = okS; charts.biaya.data.datasets[1].data = esS;
-  charts.biaya.options.plugins.endLabels.labels = okS.map(v=>v?nf(v/1e6,1)+' jt':'');
+  charts.biaya.options.plugins.endLabels.labels = okS.map(v=>v?lblRp(v):'');
+  // satuan sumbu Y: juta atau ribu, mengikuti nilai terbesar
+  const mxB = Math.max(0,...okS,...esS), juta = mxB>=1e6, sat = juta ? 1e6 : 1e3;
+  charts.biaya.options.scales.y.title = {display:true, text:'Biaya ('+(juta?'juta':'ribu')+' rupiah)', color:C.muted};
+  charts.biaya.options.scales.y.ticks.callback = v => (v/sat).toLocaleString('id-ID',{maximumFractionDigits:1});
   charts.biaya.update();
-  const sc = {Disetujui:0,Revisi:0,Diajukan:0}, ss={Disetujui:0,Revisi:0,Diajukan:0};
-  P.forEach(r=>{const k=r.st[0].toUpperCase()+r.st.slice(1); sc[k]++; ss[k]+=r.est;});
+  const sc = {Disetujui:0,Revisi:0,Diajukan:0};
+  P.forEach(r=>{const k=r.st[0].toUpperCase()+r.st.slice(1); sc[k]++;});
   charts.dana.data.datasets[0].data = [sc.Disetujui,sc.Revisi,sc.Diajukan];
-  charts.dana.data.datasets[0].sums = [ss.Disetujui,ss.Revisi,ss.Diajukan];
   charts.dana.options.plugins.centerText = {big:nf(P.length),small:'pengajuan'}; charts.dana.update();
-  const bk = {}; P.forEach(r=>bk[r.kat]=(bk[r.kat]||0)+r.ok);
-  let bks = Object.entries(bk).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
-  if(bks.length>5){const rest=bks.slice(5).reduce((x,y)=>x+y[1],0); bks=bks.slice(0,5).concat([['Lainnya',rest]]);}
-  charts.bk.data.labels = bks.map(e=>e[0]); charts.bk.data.datasets[0].data = bks.map(e=>e[1]);
-  charts.bk.options.plugins.endLabels.labels = bks.map(e=>nf(e[1]/1e6,1)+' jt');
+
+  // biaya per kategori / per barang, otomatis per barang kalau kategori difilter
+  const bkMode = S.kat==='all' ? S.bk : 'barang';
+  $('segBK').style.display = S.kat==='all' ? '' : 'none';
+  const bk = {};
+  P.filter(r=>r.ok>0).forEach(r=>{ const k = bkMode==='kat' ? r.kat : r.nama; (bk[k] ||= {ok:0,n:0,kat:r.kat}); bk[k].ok += r.ok; bk[k].n++; });
+  let bks = Object.entries(bk).sort((a,b)=>b[1].ok-a[1].ok);
+  // 5 terbesar
+  const lebihDari5 = bks.length>5;
+  bks = bks.slice(0,5);
+  const ket = [S.kat==='all' ? '' : S.kat, lebihDari5 ? '5 terbesar' : ''].filter(Boolean).join(', ');
+  $('bkTitle').textContent = 'Biaya disetujui per ' + (bkMode==='kat' ? 'kategori' : 'barang') + (ket ? ' ('+ket+')' : '');
+  charts.bk.data.labels = bks.map(e=>e[0]); charts.bk.data.datasets[0].data = bks.map(e=>e[1].ok);
+  charts.bk.data.datasets[0].info = bks.map(([k,o]) => (bkMode==='barang' ? o.kat+' · ' : '')+o.n+' pengajuan disetujui');
+  charts.bk.options.plugins.endLabels.labels = bks.map(e=>lblRp(e[1].ok));
   setH('bkBox', Math.max(70, bks.length*28+10)); charts.bk.resize(); charts.bk.update();
   $('b1Range').textContent = rangeTxt(P);
   const okSem = AP.map(p=>sum(P.filter(r=>r.ta+'|'+r.sem===p),r=>r.ok)), iMx = okSem.indexOf(Math.max(...okSem));
@@ -668,7 +659,7 @@ function render(){
   } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi.</div>';
 }
 
-// ---------- init controls ----------
+// ---------- kontrol ----------
 $('fTa').innerHTML = '<option value="all">Semua Tahun Ajaran</option>'+TAS.map(t=>`<option value="${t}">${t}${t===lastP.split('|')[0]?' (berjalan)':''}</option>`).join('');
 $('fKat').innerHTML = '<option value="all">Semua Kategori</option>'+KATS.map(k=>`<option>${k}</option>`).join('');
 $('fTa').onchange = e=>{S.ta=e.target.value;render()};
@@ -676,18 +667,17 @@ $('fSem').onchange = e=>{S.sem=e.target.value;render()};
 $('fKat').onchange = e=>{S.kat=e.target.value;render()};
 $('fReset').onclick = ()=>{S.ta=S.sem=S.kat='all';$('fTa').value=$('fSem').value=$('fKat').value='all';render()};
 $('tgt').oninput = e=>{S.tgt=+e.target.value;render()};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.grp=b.dataset.g;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.querySelectorAll('#segGrp button').forEach(b=>b.onclick=()=>{S.grp=b.dataset.g;document.querySelectorAll('#segGrp button').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.querySelectorAll('#segBK button').forEach(b=>b.onclick=()=>{S.bk=b.dataset.v;document.querySelectorAll('#segBK button').forEach(x=>x.classList.toggle('on',x===b));render()});
 
-// =====================================================================
-// TAMBAHAN: interaktivitas (KPI, heatmap, navigasi)
-// =====================================================================
+// ---------- interaksi ----------
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
 const plc = p => pl(p).replace('*',' (berjalan)');
 const syncSel = () => { $('fTa').value=S.ta; $('fSem').value=S.sem; $('fKat').value=S.kat; };
 
-// ---------- tooltip bersama (dipakai elemen ber-atribut data-tip) ----------
+// ---------- tooltip ----------
 const tip = document.createElement('div'); tip.className='ptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 let tipEl = null, tipSrc = '';
 const placeTip = (x,y) => { const w=tip.offsetWidth, h=tip.offsetHeight; let px=x+14, py=y+14;
@@ -715,26 +705,18 @@ function tween(el, to, fmt){
   el._raf = requestAnimationFrame(step);
 }
 
-// =====================================================================
-// 1) KPI: angka berjalan (animasi dari angka lama ke angka baru)
-//    Dihapus 1 Des 2026: grafik garis kecil (sparkline) dan lencana
-//    perubahan (▲/▼ %, tooltip "Semester penuh terakhir") di kartu KPI.
-// =====================================================================
-// f = cara menampilkan angka di kartu (k1 = S1, k2 = S2, k3 = S3, k4 = S4)
+// ---------- kartu KPI ----------
 const KPI = [
   {k:'k1', f:v=>nf(Math.round(v))+'<small>unit</small>'},
   {k:'k2', f:v=>nf(v,1)+'<small>hari</small>'},
   {k:'k3', f:v=>rps(v)},
   {k:'k4', f:v=>nf(v,1)+'%'}];
 function renderKpi(c){
-  // Nilai setiap kartu sesuai filter yang sedang aktif
   const now = {k1:c.rep.length, k2:avg(c.sel.map(durDays)), k3:c.ok, k4:c.conf.length?pct(c.bad,c.conf.length):null};
   KPI.forEach(o=>tween($(o.k), now[o.k], v=>v==null?'–':o.f(v)));
 }
 
-// =====================================================================
-// 2) Heatmap kategori × semester (hanya dibaca, memilah data lewat filter di atas)
-// =====================================================================
+// ---------- heatmap ----------
 function renderHeat(){
   const R = D.L.filter(real), cnt = {}, rt = {}, ct = {};
   R.forEach(r=>{ const p=r.ta+'|'+r.sem, k=r.kat+'§'+p; cnt[k]=(cnt[k]||0)+1; rt[r.kat]=(rt[r.kat]||0)+1; ct[p]=(ct[p]||0)+1; });
@@ -757,16 +739,10 @@ function renderHeat(){
   h += '</tbody><tfoot><tr><td></td>' + periodsAll.map(p=>`<td>${nf(ct[p]||0)}</td>`).join('') + `<td class="tot">${nf(R.length)}</td></tr></tfoot></table>`;
   $('hm').innerHTML = h;
 }
-// Heatmap hanya untuk dibaca. Klik-untuk-filter dihapus (feedback F5) supaya filter tidak berubah karena tidak sengaja terklik.
 
-
-// =====================================================================
-// 3) Tombol ke atas dan animasi muncul
-//    (menu lompat di bar filter dihapus; kartu KPI S1-S4 sudah bisa diklik untuk lompat ke bagiannya)
-// =====================================================================
+// ---------- tombol ke atas & animasi ----------
 document.body.insertAdjacentHTML('beforeend','<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
 $('toTop').onclick = () => scrollTo({top:0, behavior:RM?'auto':'smooth'});
-// Tombol "ke atas" baru muncul setelah halaman digulir lebih dari 700 px
 let spyRaf = 0;
 const spy = () => { spyRaf = 0; $('toTop').classList.toggle('on', scrollY>700); };
 addEventListener('scroll', ()=>{ if(!spyRaf) spyRaf = requestAnimationFrame(spy); }, {passive:true});
@@ -775,7 +751,7 @@ if('IntersectionObserver' in window && !RM){
   document.querySelectorAll('.card').forEach(el=>{ if(el.getBoundingClientRect().top > innerHeight){ el.classList.add('rv'); io.observe(el); } });
 }
 
-// --- sambungkan ke render bawaan ---
+// gabungkan dengan render utama
 const baseRender = render;
 render = function(){ baseRender(); const c = calc(); renderKpi(c); renderHeat(); };
 

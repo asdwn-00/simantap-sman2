@@ -10,7 +10,7 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         if (Auth::guard('pengguna')->check()) {
-            return redirect()->route('overview'); // beranda semua peran (dulu /dashboard)
+            return redirect()->route('overview');
         }
 
         return view('auth.login');
@@ -26,7 +26,7 @@ class AuthController extends Controller
         if (Auth::guard('pengguna')->attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('overview')); // setelah login masuk ke Overview
+            return redirect()->intended(route('overview'));
         }
 
         return back()

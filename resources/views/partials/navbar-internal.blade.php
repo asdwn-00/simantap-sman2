@@ -19,7 +19,6 @@
             </div>
 
             <div class="simantap-menu">
-                {{-- Overview: beranda semua peran (dulu bernama "Dashboard") --}}
                 <a
                     href="{{ route('overview') }}"
                     class="{{ request()->routeIs('overview') ? 'is-active' : '' }}"
@@ -27,7 +26,6 @@
                     Overview
                 </a>
 
-                {{-- Dashboard OLAP Data Warehouse (dulu "Rekapitulasi"), hanya tampil untuk Koordinator Sarpras --}}
                 @if ($akunNavbar->isKoordinator())
                     <a
                         href="{{ route('dashboard') }}"
