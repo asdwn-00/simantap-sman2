@@ -369,6 +369,8 @@ const rp = v => 'Rp' + nf(Math.round(v));
 const rps = v => v>=1e9 ? 'Rp'+nf(v/1e9,2)+' M' : v>=1e6 ? 'Rp'+nf(v/1e6,1)+' jt' : rp(v);
 // label ringkas di ujung batang, misalnya 15,9 jt atau 85 rb
 const lblRp = v => v>=1e6 ? nf(v/1e6,1)+' jt' : v>=1e3 ? nf(v/1e3)+' rb' : nf(v);
+// teks dari data warehouse di-escape sebelum masuk ke innerHTML
+const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const dstr = k => { const s=String(k); return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4); };
 const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
 const sum = (a,f) => a.reduce((x,r)=>x+f(r),0);
@@ -562,7 +564,7 @@ function render(){
   charts.top.options.plugins.endLabels.labels = top.map(u=>u.n+'×');
   charts.top.update();
   const cand = c.units.filter(u=>u.n>=thr);
-  $('a3tb').innerHTML = cand.length ? cand.map(u=>`<tr><td><b>${u.nama}</b><small>#${u.inv} · ${u.kat}</small></td><td class="n"><span class="st ${u.n>=5?'r':'a'}">${u.n}×</span></td><td>${dstr(u.last)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Tidak ada unit yang dilaporkan lebih dari sekali.</td></tr>';
+  $('a3tb').innerHTML = cand.length ? cand.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>#${u.inv} · ${esc(u.kat)}</small></td><td class="n"><span class="st ${u.n>=5?'r':'a'}">${u.n}×</span></td><td>${dstr(u.last)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Tidak ada unit yang dilaporkan lebih dari sekali.</td></tr>';
   if(c.units.length){
     const mx = c.units[0].n, ties = c.units.filter(u=>u.n===mx);
     $('a3i').innerHTML = `<div><b>${c.rep.length} unit</b> dilaporkan rusak lebih dari sekali.</div>`;
@@ -655,13 +657,13 @@ function render(){
     {l:'Berjalan',c:C.blue,n:tl.berjalan||0},{l:'Ditugaskan',c:C.navy,n:tl.ditugaskan||0},{l:'Terkendala',c:C.amber,n:tl.terkendala||0},{l:'Dibatalkan',c:C.gray,n:tl.dibatalkan||0}], false);
   if(c.conf.length){
     const worst = dks[0];
-    $('d2i').innerHTML = `<div><b>${nf(pct(c.bad,c.conf.length),1)}%</b> (${c.bad} dari ${c.conf.length}) tindak lanjut masih bermasalah menurut pelapor${worst?`, tertinggi di kategori <b>${worst[0]} (${nf(worst[1],1)}%)</b>`:''}.</div>`;
+    $('d2i').innerHTML = `<div><b>${nf(pct(c.bad,c.conf.length),1)}%</b> (${c.bad} dari ${c.conf.length}) tindak lanjut masih bermasalah menurut pelapor${worst?`, tertinggi di kategori <b>${esc(worst[0])} (${nf(worst[1],1)}%)</b>`:''}.</div>`;
   } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi.</div>';
 }
 
 // ---------- kontrol ----------
 $('fTa').innerHTML = '<option value="all">Semua Tahun Ajaran</option>'+TAS.map(t=>`<option value="${t}">${t}${t===lastP.split('|')[0]?' (berjalan)':''}</option>`).join('');
-$('fKat').innerHTML = '<option value="all">Semua Kategori</option>'+KATS.map(k=>`<option>${k}</option>`).join('');
+$('fKat').innerHTML = '<option value="all">Semua Kategori</option>'+KATS.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
 $('fTa').onchange = e=>{S.ta=e.target.value;render()};
 $('fSem').onchange = e=>{S.sem=e.target.value;render()};
 $('fKat').onchange = e=>{S.kat=e.target.value;render()};
@@ -672,7 +674,6 @@ document.querySelectorAll('#segBK button').forEach(b=>b.onclick=()=>{S.bk=b.data
 
 // ---------- interaksi ----------
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
 const plc = p => pl(p).replace('*',' (berjalan)');
 const syncSel = () => { $('fTa').value=S.ta; $('fSem').value=S.sem; $('fKat').value=S.kat; };
