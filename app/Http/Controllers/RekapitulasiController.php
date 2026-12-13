@@ -5,9 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Dashboard OLAP Koordinator Sarpras, membaca dw_simantap_olap lewat koneksi 'olap'.
- */
 class RekapitulasiController extends Controller
 {
     public function index()
@@ -18,7 +15,6 @@ class RekapitulasiController extends Controller
 
         $olap = DB::connection('olap');
 
-        // fakta_laporan (S1, S2)
         $laporan = $olap->table('fakta_laporan as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_lapor_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')
@@ -50,7 +46,6 @@ class RekapitulasiController extends Controller
                 'jam' => $r->jam === null ? null : (float) $r->jam,
             ]);
 
-        // fakta_pengajuan_dana (S3)
         $pengajuan = $olap->table('fakta_pengajuan_dana as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_pengajuan_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')
@@ -78,12 +73,10 @@ class RekapitulasiController extends Controller
                 'kat' => $r->kat,
                 'nama' => $r->nama,
                 'st' => $r->st,
-                // kolom decimal terbaca sebagai string
                 'est' => (float) ($r->est ?? 0),
                 'ok' => (float) ($r->ok ?? 0),
             ]);
 
-        // fakta_tindak_lanjut (S4)
         $tindakLanjut = $olap->table('fakta_tindak_lanjut as f')
             ->join('dim_waktu as w', 'w.waktu_key', '=', 'f.waktu_mulai_key')
             ->join('dim_barang as b', 'b.barang_key', '=', 'f.barang_key')

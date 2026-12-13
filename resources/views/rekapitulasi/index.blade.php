@@ -1,4 +1,3 @@
-{{-- Dashboard OLAP Koordinator Sarpras, data dari RekapitulasiController (koneksi olap) --}}
 <!doctype html>
 <html lang="id">
 <head>
@@ -25,7 +24,6 @@ body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;backgro
 button,select,input{font-family:inherit}
 .wrap{max-width:1400px;margin:0 auto;padding:0 48px}
 
-/* hero */
 .hero{background:var(--navy);border-radius:24px;padding:36px 40px;color:#fff;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:32px;box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;right:-60px;top:-120px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
 .hero:after{content:"";position:absolute;right:220px;bottom:-110px;width:170px;height:170px;border-radius:50%;background:rgba(245,197,24,.16)}
@@ -36,7 +34,6 @@ button,select,input{font-family:inherit}
 .btn-y{background:var(--yellow);color:var(--navy-900);border:0;border-radius:12px;padding:14px 26px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 6px 18px rgba(245,197,24,.3);transition:transform .15s,background .15s;display:inline-block}
 .btn-y:hover{background:#ffd23a;transform:translateY(-1px)}
 
-/* filter */
 .filter{position:sticky;top:90px;z-index:40;margin:22px 0 22px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 6px 28px rgba(43,72,133,.10);display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line-2)}
 .filter label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
 select{appearance:none;-webkit-appearance:none;background:#f9fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e2f57' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 14px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;min-width:150px;text-transform:none;letter-spacing:0}
@@ -44,7 +41,6 @@ select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{ou
 .btn-g{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer;align-self:flex-end}
 .btn-g:hover{background:var(--blue-t)}
 
-/* KPI */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
 .kpi{background:#fff;border-radius:20px;padding:22px 20px 20px;text-align:center;box-shadow:var(--shadow);border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:block;position:relative}
 .kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(43,72,133,.13)}
@@ -56,7 +52,6 @@ select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{ou
 .kpi .s{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .kpi .s b{color:var(--ink)}
 
-/* sections */
 .sec-h{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
 .sec-h:before{content:"";width:5px;height:26px;border-radius:3px;background:var(--yellow)}
 .sec-h h2{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
@@ -83,7 +78,6 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--navy);height:4px}
 .seg button{border:0;background:transparent;font-size:12px;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:9px;cursor:pointer}
 .seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 6px rgba(43,72,133,.15)}
 
-/* table */
 .tw{max-height:300px;overflow:auto;border:1px solid var(--line-2);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{position:sticky;top:0;background:#f8fafc;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -97,7 +91,6 @@ td small{color:var(--muted);display:block;font-size:11.5px}
 .st.r{background:var(--red-t);color:var(--red)}.st.a{background:var(--amber-t);color:var(--amber-i)}.st.b{background:var(--blue-t);color:var(--blue-i)}.st.g{background:var(--green-t);color:var(--green-i)}
 .empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
 
-/* segmented bar */
 .segbar{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;background:#fff}
 .segbar div{min-width:3px;transition:flex .4s;cursor:default}
 .segbar div:hover{filter:brightness(.92)}
@@ -111,21 +104,16 @@ td small{color:var(--muted);display:block;font-size:11.5px}
 @media(max-width:520px){.kpis{grid-template-columns:1fr}.filter select{min-width:0;width:100%}.filter label{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* interaksi */
 main.wrap>.hero:first-child{margin-top:28px}
-/* tooltip bersama */
 .ptip{position:fixed;left:0;top:0;z-index:100;pointer-events:none;background:#fff;color:var(--text);border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.5;box-shadow:0 10px 30px rgba(43,72,133,.16);max-width:300px;opacity:0;transition:opacity .12s}
 .ptip.on{opacity:1}
 .ptip b{color:var(--ink)}
 .ptip .tt{display:block;font-weight:700;color:var(--ink);font-size:12.5px;margin-bottom:3px}
-/* reveal saat scroll */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
-/* tombol kembali ke atas */
 .totop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border-radius:14px;border:0;background:var(--navy);color:var(--yellow);box-shadow:0 8px 24px rgba(43,72,133,.3);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s,background .15s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--navy-d)}
-/* heatmap */
 .hm{overflow-x:auto;border:1px solid var(--line-2);border-radius:14px}
 .hm table{font-size:12.5px;min-width:640px}
 .hm th,.hm td{padding:4px;border-bottom:0;text-align:center}
@@ -185,7 +173,6 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="v" id="k4">–</div><div class="l">Tindak lanjut masih bermasalah</div><div class="s" id="k4s"></div></a>
   </div>
 
-  <!-- konteks operasional -->
   <div class="sec-h" id="ringkasan"><h2>Gambaran Umum</h2></div>
   <div class="grid">
     <div class="card c7">
@@ -209,11 +196,9 @@ main.wrap>.hero:first-child{margin-top:28px}
     </div>
   </div>
 
-  <!-- strategic information -->
   <div class="sec-h" id="strategis"><h2>Strategic Information</h2></div>
   <div class="grid">
 
-    <!-- S1 -->
     <div class="card c12" id="s1">
       <div class="q"><div class="t"><span class="badge">S1</span><h3>Unit barang mana yang rusak berulang kali?</h3></div></div>
       <p class="sub">Angka menunjukkan berapa kali <b>unit yang sama</b> dilaporkan rusak. Karena dihitung per unit, urutannya bisa berbeda dari grafik laporan per kategori.</p>
@@ -230,7 +215,6 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="insight" id="a3i"></div>
     </div>
 
-    <!-- S2 -->
     <div class="card c12" id="s2">
       <div class="q"><div class="t"><span class="badge">S2</span><h3>Berapa rata-rata lama laporan sampai selesai, dan apakah prioritas tinggi lebih cepat?</h3></div></div>
       <p class="sub"><b>Lama penyelesaian</b> adalah waktu dari laporan masuk sampai laporan ditutup, dalam hari. Hanya laporan yang sudah selesai yang dihitung. Laporan yang masih diproses atau dihentikan tidak ikut.</p>
@@ -253,7 +237,6 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="insight" id="c1i"></div>
     </div>
 
-    <!-- S3 -->
     <div class="card c12" id="s3">
       <div class="q"><div class="t"><span class="badge">S3</span><h3>Berapa total biaya yang disetujui per semester dan tahun ajaran?</h3></div></div>
       <p class="sub">Total adalah jumlah selama <span id="b1Range"></span>. Hanya biaya yang sudah disetujui yang dihitung, pengajuan yang masih revisi atau baru diajukan tidak ikut.</p>
@@ -278,7 +261,6 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="insight" id="b1i"></div>
     </div>
 
-    <!-- S4 -->
     <div class="card c12" id="s4">
       <div class="q"><div class="t"><span class="badge">S4</span><h3>Berapa persen tindak lanjut yang dikonfirmasi “masih bermasalah”?</h3></div></div>
       <p class="sub">Setelah perbaikan selesai, pelapor menilai hasilnya <b>sesuai</b> atau <b>masih bermasalah</b>. Persentase dihitung dari tindak lanjut yang sudah dinilai pelapor.</p>
@@ -316,29 +298,25 @@ window.SIMANTAP_NAMA = @json($pengguna->nama);
 <script>
 const _fonts = document.fonts ? Promise.all(['400','500','600','700','800'].map(w=>document.fonts.load(w+' 12px Poppins'))) : Promise.resolve();
 Promise.race([_fonts, new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{
-const D = window.SIMANTAP_DW; // L = laporan, P = pengajuan dana, T = tindak lanjut
+const D = window.SIMANTAP_DW;
 const $ = id => document.getElementById(id);
-const S = {ta:'all', sem:'all', kat:'all', thr:2, tgt:7, grp:'sem', bk:'kat'}; // state filter dan tampilan
+const S = {ta:'all', sem:'all', kat:'all', thr:2, tgt:7, grp:'sem', bk:'kat'};
 const C = {navy:'#2b4885', red:'#dc2626', blue:'#3b82f6', green:'#10b981', amber:'#f59e0b', slate:'#cbd5e1', grid:'#eef2f7', muted:'#64748b', ink:'#1e2f57', gray:'#94a3b8'};
 const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const MONF = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const nf = (n,d=0)=> Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const rp = v => 'Rp' + nf(Math.round(v));
 const rps = v => v>=1e9 ? 'Rp'+nf(v/1e9,2)+' M' : v>=1e6 ? 'Rp'+nf(v/1e6,1)+' jt' : rp(v);
-// label ringkas di ujung batang, misalnya 15,9 jt atau 85 rb
 const lblRp = v => v>=1e6 ? nf(v/1e6,1)+' jt' : v>=1e3 ? nf(v/1e3)+' rb' : nf(v);
-// teks dari data warehouse di-escape sebelum masuk ke innerHTML
 const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const dstr = k => { const s=String(k); return +s.slice(6)+' '+MON[+s.slice(4,6)-1]+' '+s.slice(0,4); };
 const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
 const sum = (a,f) => a.reduce((x,r)=>x+f(r),0);
 const pct = (a,b) => b ? a/b*100 : null;
-// rentang bulan data, tanpa 99991231 (belum dimulai)
 const ym = k => MONF[Math.floor(k/100)%100-1]+' '+Math.floor(k/10000);
 const rangeTxt = arr => { const ds = arr.map(r=>r.d).filter(d=>d<99990000); if(!ds.length) return '–';
   const a = Math.min(...ds), b = Math.max(...ds); return ym(a)===ym(b) ? ym(a) : ym(a)+' – '+ym(b); };
 
-// versi pertama tiap pengajuan = pengajuan_id terkecil per pemeriksaan
 const firstIds = (() => {
   const minId = {};
   D.P.forEach(r => { if (!(r.pm in minId) || r.id < minId[r.pm]) minId[r.pm] = r.id; });
@@ -346,7 +324,6 @@ const firstIds = (() => {
 })();
 const isFirst = r => firstIds.has(r.id);
 
-// periode
 const real = r => r.ta !== 'Belum dimulai';
 const periodsAll = [...new Set(D.L.filter(real).map(r=>r.ta+'|'+r.sem))].sort((a,b)=>{const [ta,sa]=a.split('|'),[tb,sb]=b.split('|');return ta===tb?(sa==='Ganjil'?-1:1):(ta<tb?-1:1)});
 const lastP = periodsAll[periodsAll.length-1];
@@ -354,11 +331,9 @@ const pl = p => {const [ta,sem]=p.split('|'); return sem+' '+ta.slice(2,4)+'/'+t
 const TAS = [...new Set(periodsAll.map(p=>p.split('|')[0]))];
 const KATS = [...new Set(D.L.map(r=>r.kat))].sort();
 
-// filter
 const fR = r => (S.ta==='all'||r.ta===S.ta)&&(S.sem==='all'||r.sem===S.sem)&&(S.kat==='all'||r.kat===S.kat);
 const activeP = () => periodsAll.filter(p=>{const [ta,sem]=p.split('|');return (S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)});
 
-// chart
 Chart.defaults.font.family = "'Poppins',system-ui,sans-serif";
 Chart.defaults.font.size = 11.5;
 Chart.defaults.color = C.muted;
@@ -392,7 +367,6 @@ const P_endLabels = {id:'endLabels',afterDatasetsDraw(ch){
     else { ctx.textAlign='left'; ctx.fillText(t,b.x+7,b.y); } });
   ctx.restore();
 }};
-// teks di tengah donat
 const P_center = {id:'centerText',afterDatasetsDraw(ch){
   const o = ch.options.plugins.centerText; if(!o||o.big==null||ch.config.type!=='doughnut') return;
   const {ctx,chartArea:a} = ch; const cx=(a.left+a.right)/2, cy=(a.top+a.bottom)/2; ctx.save();
@@ -439,8 +413,6 @@ charts.d2t = mk('cD2T',{type:'line',data:{labels:[],datasets:[{label:'% masih be
   options:{layout:{padding:{top:16,left:6,right:16}},scales:{x:axX(),y:axY({ticks:{callback:v=>v+'%'},suggestedMax:15})},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+nf(c.parsed.y,1)+'% masih bermasalah',afterLabel:c=>' '+c.dataset.ns[c.dataIndex]}}}}});
 const setH = (id,px)=>{ $(id).style.height = px+'px'; };
 
-// helpers
-// bar bertumpuk + legenda
 const seg = (barId, listId, items, showPct = true) => {
   const tot = sum(items,i=>i.n);
   const p = n => showPct ? ` (${tot?nf(pct(n,tot),1):0}%)` : '';
@@ -449,34 +421,26 @@ const seg = (barId, listId, items, showPct = true) => {
 };
 const durDays = r => r.jam/24;
 
-// hitung
 function calc(){
   const L = D.L.filter(fR), P = D.P.filter(fR), T = D.T.filter(fR);
-  // S1
   const byInv = {}; L.forEach(r=>{(byInv[r.inv] ||= {inv:r.inv,nama:r.nama,kat:r.kat,n:0,last:0,st:''}); const o=byInv[r.inv]; o.n++; if(r.d>=o.last){o.last=r.d;o.st=r.st}});
   const units = Object.values(byInv).sort((a,b)=>b.n-a.n||a.inv-b.inv);
   const rep = units.filter(u=>u.n>1);
-  // S2
   const sel = L.filter(r=>r.st==='selesai'&&r.jam!=null);
   const hi = sel.filter(r=>r.pr==='tinggi'), lo = sel.filter(r=>r.pr==='rendah');
-  // S3
   const ok = sum(P,r=>r.ok), est = sum(P,r=>r.est);
-  // S4
   const conf = T.filter(r=>r.hk!=='Belum dikonfirmasi'), bad = sum(conf,r=>r.flag);
   return {L,P,T,units,rep,sel,hi,lo,ok,est,conf,bad};
 }
 
-// render
 function render(){
   const c = calc(); const {L,P,T} = c; const AP = activeP();
 
-  // sapaan
   const h = new Date().getHours();
   $('greet').textContent = 'Selamat '+(h<11?'Pagi':h<15?'Siang':h<18?'Sore':'Malam')+', '+window.SIMANTAP_NAMA+'!';
   const dAll = avg(c.sel.map(durDays));
   $('heroText').innerHTML = `Data <b>${nf(L.length)} laporan</b> kerusakan SIMANTAP, ${rangeTxt(L)}. Angka di semua bagian mengikuti filter di bawah.`;
 
-  // kartu S1-S4
   $('k1').innerHTML = nf(c.rep.length)+'<small>unit</small>';
   $('k1s').innerHTML = `dari <b>${nf(c.units.length)}</b> unit yang pernah dilaporkan`;
   $('k2').innerHTML = (dAll==null?'–':nf(dAll,1))+'<small>hari</small>';
@@ -487,7 +451,6 @@ function render(){
   $('k4').textContent = c.conf.length ? nf(pct(c.bad,c.conf.length),1)+'%' : '–';
   $('k4s').innerHTML = `<b>${c.bad}</b> dari <b>${c.conf.length}</b> laporan yang sudah dikonfirmasi`;
 
-  // tren bulanan
   const dL = D.L.filter(real).map(r=>Math.floor(r.d/100)), m0 = Math.min(...dL), m1 = Math.max(...dL);
   const months=[]; for(let y=Math.floor(m0/100);y<=Math.floor(m1/100);y++)for(let m=1;m<=12;m++){const ym=y*100+m; if(ym<m0||ym>m1)continue; const ta=m<=6?`${y-1}/${y}`:`${y}/${y+1}`, sem=m<=6?'Genap':'Ganjil';
     if((S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)) months.push(ym);}
@@ -498,7 +461,6 @@ function render(){
   charts.trend.data.datasets[0].full = months.map(ym=>MONF[ym%100-1]+' '+Math.floor(ym/100));
   charts.trend.update();
 
-  // laporan per kategori
   const kc = {}; L.forEach(r=>kc[r.kat]=(kc[r.kat]||0)+1);
   let ks = Object.entries(kc).sort((a,b)=>b[1]-a[1]);
   $('katKet').textContent = ks.length>7 ? '(7 terbanyak)' : '';
@@ -506,12 +468,10 @@ function render(){
   charts.kat.data.labels = ks.map(k=>k[0]); charts.kat.data.datasets[0].data = ks.map(k=>k[1]);
   charts.kat.options.plugins.endLabels.labels = ks.map(k=>nf(k[1])); charts.kat.update();
 
-  // status laporan
   const stc = {}; L.forEach(r=>stc[r.st]=(stc[r.st]||0)+1);
   const stDef = [['selesai','Selesai',C.green],['dihentikan','Dihentikan',C.gray],['ditangani','Ditangani',C.blue],['disetujui','Disetujui',C.navy],['diperiksa','Diperiksa',C.amber],['masuk','Masuk','#7c3aed']];
   seg('segLap','segLapL',stDef.map(s=>({l:s[1],c:s[2],n:stc[s[0]]||0})));
 
-  // S1
   const thr = S.thr;
   const top = c.units.slice(0,10);
   charts.top.data.labels = top.map(u=>u.nama+' #'+u.inv);
@@ -527,7 +487,6 @@ function render(){
     $('a3i').innerHTML = `<div><b>${c.rep.length} unit</b> dilaporkan rusak lebih dari sekali.</div>`;
   } else $('a3i').innerHTML = '<div>Tidak ada data laporan.</div>';
 
-  // S2
   const tgt = S.tgt; $('tgtO').textContent = tgt+' hari';
   const hiD = c.hi.map(durDays), loD = c.lo.map(durDays);
   charts.prio.data.datasets[0].data = [dh??0, dl??0];
@@ -541,7 +500,6 @@ function render(){
   charts.dur.data.datasets[0].data = AP.map(p=>perP(c.hi,p));
   charts.dur.data.datasets[1].data = AP.map(p=>perP(c.lo,p));
   charts.dur.options.plugins.targetLine.value = tgt; charts.dur.update();
-  // histogram per minggu (1–7, 8–14, ...), durasi dibulatkan ke atas
   const wk = d => Math.max(0, Math.ceil(Math.ceil(d)/7)-1);
   const nW = Math.max(1, ...c.sel.map(r=>wk(durDays(r))+1));
   const hh = Array(nW).fill(0), hl = Array(nW).fill(0); hiD.forEach(d=>hh[wk(d)]++); loD.forEach(d=>hl[wk(d)]++);
@@ -551,8 +509,6 @@ function render(){
     $('c1i').innerHTML = `<div>Prioritas tinggi selesai <b>${nf(Math.abs(dl-dh),1)} hari ${dl>=dh?'lebih cepat':'lebih lambat'}</b> daripada prioritas rendah.</div>`;
   } else { $('c1i').innerHTML = '<div>Belum ada laporan selesai.</div>'; }
 
-  // S3
-  // per tahun ajaran hanya tersedia kalau tahun ajaran dan semester tidak difilter
   const bisaTA = S.ta==='all' && S.sem==='all';
   $('segGrp').style.display = bisaTA ? '' : 'none';
   const grp = bisaTA ? S.grp : 'sem';
@@ -560,12 +516,10 @@ function render(){
   if(grp==='sem'){ gl = AP; gs = (arr,p)=>{const [ta,sem]=p.split('|'); return arr.filter(r=>r.ta===ta&&r.sem===sem)}; gl = AP.map(p=>({k:p,l:pl(p)})); }
   else { const tas=[...new Set(AP.map(p=>p.split('|')[0]))]; gl = tas.map(t=>({k:t,l:'TA '+t+(t===lastP.split('|')[0]?'*':'')})); }
   const sel2 = k => grp==='sem' ? (r=>r.ta+'|'+r.sem===k) : (r=>r.ta===k);
-  // biaya awal (esS) hanya dari versi pertama supaya revisi tidak terhitung dua kali
   const okS = gl.map(g=>sum(P.filter(sel2(g.k)),r=>r.ok)), esS = gl.map(g=>sum(P.filter(r=>sel2(g.k)(r)&&isFirst(r)),r=>r.est));
   charts.biaya.data.labels = gl.map(g=>g.l);
   charts.biaya.data.datasets[0].data = okS; charts.biaya.data.datasets[1].data = esS;
   charts.biaya.options.plugins.endLabels.labels = okS.map(v=>v?lblRp(v):'');
-  // satuan sumbu Y: juta atau ribu, mengikuti nilai terbesar
   const mxB = Math.max(0,...okS,...esS), juta = mxB>=1e6, sat = juta ? 1e6 : 1e3;
   charts.biaya.options.scales.y.title = {display:true, text:'Biaya ('+(juta?'juta':'ribu')+' rupiah)', color:C.muted};
   charts.biaya.options.scales.y.ticks.callback = v => (v/sat).toLocaleString('id-ID',{maximumFractionDigits:1});
@@ -575,13 +529,11 @@ function render(){
   charts.dana.data.datasets[0].data = [sc.Disetujui,sc.Revisi,sc.Diajukan];
   charts.dana.options.plugins.centerText = {big:nf(P.length),small:'pengajuan'}; charts.dana.update();
 
-  // biaya per kategori / per barang, otomatis per barang kalau kategori difilter
   const bkMode = S.kat==='all' ? S.bk : 'barang';
   $('segBK').style.display = S.kat==='all' ? '' : 'none';
   const bk = {};
   P.filter(r=>r.ok>0).forEach(r=>{ const k = bkMode==='kat' ? r.kat : r.nama; (bk[k] ||= {ok:0,n:0,kat:r.kat}); bk[k].ok += r.ok; bk[k].n++; });
   let bks = Object.entries(bk).sort((a,b)=>b[1].ok-a[1].ok);
-  // 5 terbesar
   const lebihDari5 = bks.length>5;
   bks = bks.slice(0,5);
   const ket = [S.kat==='all' ? '' : S.kat, lebihDari5 ? '5 terbesar' : ''].filter(Boolean).join(', ');
@@ -594,7 +546,6 @@ function render(){
   const okSem = AP.map(p=>sum(P.filter(r=>r.ta+'|'+r.sem===p),r=>r.ok)), iMx = okSem.indexOf(Math.max(...okSem));
   $('b1i').innerHTML = `<div>Total biaya disetujui <b>${rps(c.ok)}</b> selama ${rangeTxt(P)}${okSem.length>1&&okSem[iMx]>0?`, terbesar di <b>${pl(AP[iMx]).replace('*','')} (${rps(okSem[iMx])})</b>`:''}.</div>`;
 
-  // S4
   const okc = c.conf.length-c.bad;
   charts.d2.data.datasets[0].data = [okc,c.bad];
   charts.d2.options.plugins.centerText = {big: c.conf.length?nf(pct(c.bad,c.conf.length),1)+'%':'–', small:c.bad+' dari '+c.conf.length+' terkonfirmasi'};
@@ -618,7 +569,6 @@ function render(){
   } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi.</div>';
 }
 
-// kontrol
 $('fTa').innerHTML = '<option value="all">Semua Tahun Ajaran</option>'+TAS.map(t=>`<option value="${t}">${t}${t===lastP.split('|')[0]?' (berjalan)':''}</option>`).join('');
 $('fKat').innerHTML = '<option value="all">Semua Kategori</option>'+KATS.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
 $('fTa').onchange = e=>{S.ta=e.target.value;render()};
@@ -629,11 +579,9 @@ $('tgt').oninput = e=>{S.tgt=+e.target.value;render()};
 document.querySelectorAll('#segGrp button').forEach(b=>b.onclick=()=>{S.grp=b.dataset.g;document.querySelectorAll('#segGrp button').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelectorAll('#segBK button').forEach(b=>b.onclick=()=>{S.bk=b.dataset.v;document.querySelectorAll('#segBK button').forEach(x=>x.classList.toggle('on',x===b));render()});
 
-// interaksi
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const plc = p => pl(p).replace('*',' (berjalan)');
 
-// tooltip
 const tip = document.createElement('div'); tip.className='ptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 let tipEl = null, tipSrc = '';
 const placeTip = (x,y) => { const w=tip.offsetWidth, h=tip.offsetHeight; let px=x+14, py=y+14;
@@ -650,7 +598,6 @@ document.addEventListener('focusin', e=>{ const el=e.target.closest && e.target.
 document.addEventListener('focusout', hideTip);
 addEventListener('scroll', ()=>{ if(tipEl) hideTip(); }, {passive:true});
 
-// animasi angka
 function tween(el, to, fmt){
   if(to==null || !isFinite(to)){ cancelAnimationFrame(el._raf); el.innerHTML = fmt(null); el._v = null; return; }
   const from = el._v==null ? 0 : el._v; el._v = to;
@@ -661,7 +608,6 @@ function tween(el, to, fmt){
   el._raf = requestAnimationFrame(step);
 }
 
-// kartu KPI
 const KPI = [
   {k:'k1', f:v=>nf(Math.round(v))+'<small>unit</small>'},
   {k:'k2', f:v=>nf(v,1)+'<small>hari</small>'},
@@ -672,7 +618,6 @@ function renderKpi(c){
   KPI.forEach(o=>tween($(o.k), now[o.k], v=>v==null?'–':o.f(v)));
 }
 
-// heatmap
 function renderHeat(){
   const R = D.L.filter(real), cnt = {}, rt = {}, ct = {};
   R.forEach(r=>{ const p=r.ta+'|'+r.sem, k=r.kat+'§'+p; cnt[k]=(cnt[k]||0)+1; rt[r.kat]=(rt[r.kat]||0)+1; ct[p]=(ct[p]||0)+1; });
@@ -696,7 +641,6 @@ function renderHeat(){
   $('hm').innerHTML = h;
 }
 
-// tombol ke atas & animasi
 document.body.insertAdjacentHTML('beforeend','<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
 $('toTop').onclick = () => scrollTo({top:0, behavior:RM?'auto':'smooth'});
 let spyRaf = 0;
@@ -707,7 +651,6 @@ if('IntersectionObserver' in window && !RM){
   document.querySelectorAll('.card').forEach(el=>{ if(el.getBoundingClientRect().top > innerHeight){ el.classList.add('rv'); io.observe(el); } });
 }
 
-// gabungkan dengan render utama
 const baseRender = render;
 render = function(){ baseRender(); const c = calc(); renderKpi(c); renderHeat(); };
 
