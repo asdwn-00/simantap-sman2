@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/navbar-internal.css') }}">
 <style>
-
 :root{
   --navy:#2b4885; --navy-d:#1e3566; --navy-900:#16264d;
   --yellow:#f5c518; --yellow-d:#d9a900;
@@ -26,29 +25,7 @@ body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;backgro
 button,select,input{font-family:inherit}
 .wrap{max-width:1400px;margin:0 auto;padding:0 48px}
 
-/* ===== NAV ===== */
-.nav{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 12px rgba(43,72,133,.06)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:77px}
-.logo{font-weight:800;font-size:25px;letter-spacing:-.5px;color:var(--navy);text-decoration:none;white-space:nowrap}
-.logo b{color:var(--yellow);font-weight:800}
-.links{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none}
-.links::-webkit-scrollbar{display:none}
-.links a{color:var(--muted);font-weight:600;font-size:14px;text-decoration:none;padding:27px 0 24px;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s}
-.links a:hover{color:var(--navy)}
-.links a.on{color:var(--navy);border-bottom-color:var(--yellow)}
-.user{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:999px;background:#f9fafb;white-space:nowrap}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
-.user .nm{font-weight:600;font-size:13px;color:var(--navy);line-height:1.25}
-.user .out{color:var(--red);font-weight:600;font-size:12px;border-left:1px solid var(--line);padding-left:12px;margin-left:2px}
-
-/* ===== HEADINGS ===== */
-.page-h{padding:34px 0 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.page-h h1{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.4px;line-height:1.2}
-.page-h p{color:var(--muted);margin-top:4px;max-width:720px}
-.src{background:var(--blue-t);color:var(--navy);font-weight:600;font-size:12px;padding:12px 18px;border-radius:14px;border:1px solid #dbeafe;max-width:340px}
-.src span{display:block;font-weight:500;color:var(--muted);margin-top:2px}
-
-/* ===== HERO ===== */
+/* hero */
 .hero{background:var(--navy);border-radius:24px;padding:36px 40px;color:#fff;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:32px;box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;right:-60px;top:-120px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
 .hero:after{content:"";position:absolute;right:220px;bottom:-110px;width:170px;height:170px;border-radius:50%;background:rgba(245,197,24,.16)}
@@ -59,22 +36,15 @@ button,select,input{font-family:inherit}
 .btn-y{background:var(--yellow);color:var(--navy-900);border:0;border-radius:12px;padding:14px 26px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 6px 18px rgba(245,197,24,.3);transition:transform .15s,background .15s;display:inline-block}
 .btn-y:hover{background:#ffd23a;transform:translateY(-1px)}
 
-/* ===== FILTER ===== */
+/* filter */
 .filter{position:sticky;top:90px;z-index:40;margin:22px 0 22px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 6px 28px rgba(43,72,133,.10);display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line-2)}
 .filter label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
 select{appearance:none;-webkit-appearance:none;background:#f9fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e2f57' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 14px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;min-width:150px;text-transform:none;letter-spacing:0}
 select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(43,72,133,.35);outline-offset:2px}
-.btn-n{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:700;font-size:13.5px;cursor:pointer;align-self:flex-end;transition:background .15s}
-.btn-n:hover{background:var(--navy-d)}
 .btn-g{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer;align-self:flex-end}
 .btn-g:hover{background:var(--blue-t)}
-.spacer{flex:1}
-.verify{align-self:flex-end;font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px;display:inline-flex;gap:7px;align-items:center;cursor:help}
-.verify.ok{background:var(--green-t);color:var(--green-i)}
-.verify.no{background:var(--amber-t);color:var(--amber-i)}
-.verify i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
 
-/* ===== KPI ===== */
+/* KPI */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
 .kpi{background:#fff;border-radius:20px;padding:22px 20px 20px;text-align:center;box-shadow:var(--shadow);border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;text-decoration:none;color:inherit;display:block;position:relative}
 .kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(43,72,133,.13)}
@@ -86,35 +56,26 @@ select:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{ou
 .kpi .s{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .kpi .s b{color:var(--ink)}
 
-/* ===== SECTIONS ===== */
+/* sections */
 .sec-h{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
 .sec-h:before{content:"";width:5px;height:26px;border-radius:3px;background:var(--yellow)}
 .sec-h h2{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
 .sec-h span{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
 .card{background:#fff;border-radius:24px;padding:24px 26px;box-shadow:var(--shadow);min-width:0}
-.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}
 .q{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
 .q .t{display:flex;gap:12px;align-items:center}
 .badge{font-weight:800;font-size:13px;color:#fff;background:var(--navy);border-radius:10px;padding:5px 11px;letter-spacing:.02em}
 .card h3{font-size:16px;font-weight:700;color:var(--navy);line-height:1.35}
 .card .sub{font-size:12.5px;color:var(--muted);margin:2px 0 14px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--blue-t);color:var(--blue-i)}
-.chip.red{background:var(--red-t);color:var(--red)}
-.chip.amb{background:var(--amber-t);color:var(--amber-i)}
-.chip.grn{background:var(--green-t);color:var(--green-i)}
-.chip.gry{background:#f1f5f9;color:var(--muted)}
 .cv{position:relative;width:100%}
 .insight{margin-top:14px;border-radius:14px;padding:12px 16px;background:#f8fafc;border:1px solid var(--line-2);font-size:13px;color:var(--text);display:flex;gap:10px}
 .insight:before{content:"";flex:0 0 4px;border-radius:2px;background:var(--yellow)}
 .insight b{color:var(--ink)}
-.decision{margin-top:10px;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted)}
-.decision b{color:var(--navy);font-weight:700;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--amber-t);color:var(--amber-i);padding:2px 10px;border-radius:999px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .legend i.ln{height:3px;width:16px;border-radius:2px;vertical-align:3px}
-
 .range{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid var(--line-2);border-radius:14px;padding:10px 16px;margin-bottom:14px;font-size:12.5px;font-weight:600;color:var(--ink);flex-wrap:wrap}
 .range output{background:var(--yellow);color:var(--navy-900);font-weight:800;border-radius:8px;padding:1px 10px;min-width:70px;text-align:center}
 input[type=range]{flex:1;min-width:140px;accent-color:var(--navy);height:4px}
@@ -145,15 +106,12 @@ td small{color:var(--muted);display:block;font-size:11.5px}
 .seglist i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .seglist b{color:var(--ink);font-weight:700}
 
-.foot{margin:40px 0 50px;padding:20px 24px;border-radius:18px;background:#fff;box-shadow:var(--shadow);font-size:12.5px;color:var(--muted);display:grid;gap:6px}
-.foot b{color:var(--navy)}
-
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.c7,.c5,.c8,.c4,.c6{grid-column:span 12}.hero{flex-direction:column;align-items:flex-start}}
-@media(max-width:760px){.wrap{padding:0 16px}.nav .wrap{gap:14px;height:66px}.user .nm,.user .out{display:none}.user{padding:6px}.links a{padding:21px 0 18px}.page-h h1{font-size:23px}.hero{padding:26px 22px}.hero h2{font-size:23px}.filter{position:static}.kpis{gap:12px}.kpi .v{font-size:26px}.card{padding:20px 18px}.src{max-width:none}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.c7,.c5,.c4{grid-column:span 12}.hero{flex-direction:column;align-items:flex-start}}
+@media(max-width:760px){.wrap{padding:0 16px}.hero{padding:26px 22px}.hero h2{font-size:23px}.filter{position:static}.kpis{gap:12px}.kpi .v{font-size:26px}.card{padding:20px 18px}}
 @media(max-width:520px){.kpis{grid-template-columns:1fr}.filter select{min-width:0;width:100%}.filter label{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* ===== INTERAKSI ===== */
+/* interaksi */
 main.wrap>.hero:first-child{margin-top:28px}
 /* tooltip bersama */
 .ptip{position:fixed;left:0;top:0;z-index:100;pointer-events:none;background:#fff;color:var(--text);border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.5;box-shadow:0 10px 30px rgba(43,72,133,.16);max-width:300px;opacity:0;transition:opacity .12s}
@@ -227,7 +185,7 @@ main.wrap>.hero:first-child{margin-top:28px}
       <div class="v" id="k4">–</div><div class="l">Tindak lanjut masih bermasalah</div><div class="s" id="k4s"></div></a>
   </div>
 
-  <!-- KONTEKS OPERASIONAL -->
+  <!-- konteks operasional -->
   <div class="sec-h" id="ringkasan"><h2>Gambaran Umum</h2></div>
   <div class="grid">
     <div class="card c7">
@@ -251,7 +209,7 @@ main.wrap>.hero:first-child{margin-top:28px}
     </div>
   </div>
 
-  <!-- STRATEGIC INFORMATION -->
+  <!-- strategic information -->
   <div class="sec-h" id="strategis"><h2>Strategic Information</h2></div>
   <div class="grid">
 
@@ -388,7 +346,7 @@ const firstIds = (() => {
 })();
 const isFirst = r => firstIds.has(r.id);
 
-// ---------- periode ----------
+// periode
 const real = r => r.ta !== 'Belum dimulai';
 const periodsAll = [...new Set(D.L.filter(real).map(r=>r.ta+'|'+r.sem))].sort((a,b)=>{const [ta,sa]=a.split('|'),[tb,sb]=b.split('|');return ta===tb?(sa==='Ganjil'?-1:1):(ta<tb?-1:1)});
 const lastP = periodsAll[periodsAll.length-1];
@@ -396,11 +354,11 @@ const pl = p => {const [ta,sem]=p.split('|'); return sem+' '+ta.slice(2,4)+'/'+t
 const TAS = [...new Set(periodsAll.map(p=>p.split('|')[0]))];
 const KATS = [...new Set(D.L.map(r=>r.kat))].sort();
 
-// ---------- filter ----------
+// filter
 const fR = r => (S.ta==='all'||r.ta===S.ta)&&(S.sem==='all'||r.sem===S.sem)&&(S.kat==='all'||r.kat===S.kat);
 const activeP = () => periodsAll.filter(p=>{const [ta,sem]=p.split('|');return (S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)});
 
-// ---------- chart ----------
+// chart
 Chart.defaults.font.family = "'Poppins',system-ui,sans-serif";
 Chart.defaults.font.size = 11.5;
 Chart.defaults.color = C.muted;
@@ -481,7 +439,7 @@ charts.d2t = mk('cD2T',{type:'line',data:{labels:[],datasets:[{label:'% masih be
   options:{layout:{padding:{top:16,left:6,right:16}},scales:{x:axX(),y:axY({ticks:{callback:v=>v+'%'},suggestedMax:15})},plugins:{endLabels:{labels:[],vertical:true},tooltip:{callbacks:{label:c=>' '+nf(c.parsed.y,1)+'% masih bermasalah',afterLabel:c=>' '+c.dataset.ns[c.dataIndex]}}}}});
 const setH = (id,px)=>{ $(id).style.height = px+'px'; };
 
-// ---------- helpers ----------
+// helpers
 // bar bertumpuk + legenda
 const seg = (barId, listId, items, showPct = true) => {
   const tot = sum(items,i=>i.n);
@@ -491,7 +449,7 @@ const seg = (barId, listId, items, showPct = true) => {
 };
 const durDays = r => r.jam/24;
 
-// ---------- hitung ----------
+// hitung
 function calc(){
   const L = D.L.filter(fR), P = D.P.filter(fR), T = D.T.filter(fR);
   // S1
@@ -508,7 +466,7 @@ function calc(){
   return {L,P,T,units,rep,sel,hi,lo,ok,est,conf,bad};
 }
 
-// ---------- render ----------
+// render
 function render(){
   const c = calc(); const {L,P,T} = c; const AP = activeP();
 
@@ -529,7 +487,7 @@ function render(){
   $('k4').textContent = c.conf.length ? nf(pct(c.bad,c.conf.length),1)+'%' : '–';
   $('k4s').innerHTML = `<b>${c.bad}</b> dari <b>${c.conf.length}</b> laporan yang sudah dikonfirmasi`;
 
-  // --- tren bulanan ---
+  // tren bulanan
   const dL = D.L.filter(real).map(r=>Math.floor(r.d/100)), m0 = Math.min(...dL), m1 = Math.max(...dL);
   const months=[]; for(let y=Math.floor(m0/100);y<=Math.floor(m1/100);y++)for(let m=1;m<=12;m++){const ym=y*100+m; if(ym<m0||ym>m1)continue; const ta=m<=6?`${y-1}/${y}`:`${y}/${y+1}`, sem=m<=6?'Genap':'Ganjil';
     if((S.ta==='all'||ta===S.ta)&&(S.sem==='all'||sem===S.sem)) months.push(ym);}
@@ -540,7 +498,7 @@ function render(){
   charts.trend.data.datasets[0].full = months.map(ym=>MONF[ym%100-1]+' '+Math.floor(ym/100));
   charts.trend.update();
 
-  // --- laporan per kategori ---
+  // laporan per kategori
   const kc = {}; L.forEach(r=>kc[r.kat]=(kc[r.kat]||0)+1);
   let ks = Object.entries(kc).sort((a,b)=>b[1]-a[1]);
   $('katKet').textContent = ks.length>7 ? '(7 terbanyak)' : '';
@@ -548,12 +506,12 @@ function render(){
   charts.kat.data.labels = ks.map(k=>k[0]); charts.kat.data.datasets[0].data = ks.map(k=>k[1]);
   charts.kat.options.plugins.endLabels.labels = ks.map(k=>nf(k[1])); charts.kat.update();
 
-  // --- status laporan ---
+  // status laporan
   const stc = {}; L.forEach(r=>stc[r.st]=(stc[r.st]||0)+1);
   const stDef = [['selesai','Selesai',C.green],['dihentikan','Dihentikan',C.gray],['ditangani','Ditangani',C.blue],['disetujui','Disetujui',C.navy],['diperiksa','Diperiksa',C.amber],['masuk','Masuk','#7c3aed']];
   seg('segLap','segLapL',stDef.map(s=>({l:s[1],c:s[2],n:stc[s[0]]||0})));
 
-  // --- S1 ---
+  // S1
   const thr = S.thr;
   const top = c.units.slice(0,10);
   charts.top.data.labels = top.map(u=>u.nama+' #'+u.inv);
@@ -566,11 +524,10 @@ function render(){
   const cand = c.units.filter(u=>u.n>=thr);
   $('a3tb').innerHTML = cand.length ? cand.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>#${u.inv} · ${esc(u.kat)}</small></td><td class="n"><span class="st ${u.n>=5?'r':'a'}">${u.n}×</span></td><td>${dstr(u.last)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">Tidak ada unit yang dilaporkan lebih dari sekali.</td></tr>';
   if(c.units.length){
-    const mx = c.units[0].n, ties = c.units.filter(u=>u.n===mx);
     $('a3i').innerHTML = `<div><b>${c.rep.length} unit</b> dilaporkan rusak lebih dari sekali.</div>`;
   } else $('a3i').innerHTML = '<div>Tidak ada data laporan.</div>';
 
-  // --- S2 ---
+  // S2
   const tgt = S.tgt; $('tgtO').textContent = tgt+' hari';
   const hiD = c.hi.map(durDays), loD = c.lo.map(durDays);
   charts.prio.data.datasets[0].data = [dh??0, dl??0];
@@ -594,7 +551,7 @@ function render(){
     $('c1i').innerHTML = `<div>Prioritas tinggi selesai <b>${nf(Math.abs(dl-dh),1)} hari ${dl>=dh?'lebih cepat':'lebih lambat'}</b> daripada prioritas rendah.</div>`;
   } else { $('c1i').innerHTML = '<div>Belum ada laporan selesai.</div>'; }
 
-  // --- S3 ---
+  // S3
   // per tahun ajaran hanya tersedia kalau tahun ajaran dan semester tidak difilter
   const bisaTA = S.ta==='all' && S.sem==='all';
   $('segGrp').style.display = bisaTA ? '' : 'none';
@@ -637,7 +594,7 @@ function render(){
   const okSem = AP.map(p=>sum(P.filter(r=>r.ta+'|'+r.sem===p),r=>r.ok)), iMx = okSem.indexOf(Math.max(...okSem));
   $('b1i').innerHTML = `<div>Total biaya disetujui <b>${rps(c.ok)}</b> selama ${rangeTxt(P)}${okSem.length>1&&okSem[iMx]>0?`, terbesar di <b>${pl(AP[iMx]).replace('*','')} (${rps(okSem[iMx])})</b>`:''}.</div>`;
 
-  // --- S4 ---
+  // S4
   const okc = c.conf.length-c.bad;
   charts.d2.data.datasets[0].data = [okc,c.bad];
   charts.d2.options.plugins.centerText = {big: c.conf.length?nf(pct(c.bad,c.conf.length),1)+'%':'–', small:c.bad+' dari '+c.conf.length+' terkonfirmasi'};
@@ -661,7 +618,7 @@ function render(){
   } else $('d2i').innerHTML = '<div>Belum ada tindak lanjut terkonfirmasi.</div>';
 }
 
-// ---------- kontrol ----------
+// kontrol
 $('fTa').innerHTML = '<option value="all">Semua Tahun Ajaran</option>'+TAS.map(t=>`<option value="${t}">${t}${t===lastP.split('|')[0]?' (berjalan)':''}</option>`).join('');
 $('fKat').innerHTML = '<option value="all">Semua Kategori</option>'+KATS.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
 $('fTa').onchange = e=>{S.ta=e.target.value;render()};
@@ -672,13 +629,11 @@ $('tgt').oninput = e=>{S.tgt=+e.target.value;render()};
 document.querySelectorAll('#segGrp button').forEach(b=>b.onclick=()=>{S.grp=b.dataset.g;document.querySelectorAll('#segGrp button').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelectorAll('#segBK button').forEach(b=>b.onclick=()=>{S.bk=b.dataset.v;document.querySelectorAll('#segBK button').forEach(x=>x.classList.toggle('on',x===b));render()});
 
-// ---------- interaksi ----------
+// interaksi
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
 const plc = p => pl(p).replace('*',' (berjalan)');
-const syncSel = () => { $('fTa').value=S.ta; $('fSem').value=S.sem; $('fKat').value=S.kat; };
 
-// ---------- tooltip ----------
+// tooltip
 const tip = document.createElement('div'); tip.className='ptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 let tipEl = null, tipSrc = '';
 const placeTip = (x,y) => { const w=tip.offsetWidth, h=tip.offsetHeight; let px=x+14, py=y+14;
@@ -695,7 +650,7 @@ document.addEventListener('focusin', e=>{ const el=e.target.closest && e.target.
 document.addEventListener('focusout', hideTip);
 addEventListener('scroll', ()=>{ if(tipEl) hideTip(); }, {passive:true});
 
-// ---------- animasi angka ----------
+// animasi angka
 function tween(el, to, fmt){
   if(to==null || !isFinite(to)){ cancelAnimationFrame(el._raf); el.innerHTML = fmt(null); el._v = null; return; }
   const from = el._v==null ? 0 : el._v; el._v = to;
@@ -706,7 +661,7 @@ function tween(el, to, fmt){
   el._raf = requestAnimationFrame(step);
 }
 
-// ---------- kartu KPI ----------
+// kartu KPI
 const KPI = [
   {k:'k1', f:v=>nf(Math.round(v))+'<small>unit</small>'},
   {k:'k2', f:v=>nf(v,1)+'<small>hari</small>'},
@@ -717,7 +672,7 @@ function renderKpi(c){
   KPI.forEach(o=>tween($(o.k), now[o.k], v=>v==null?'–':o.f(v)));
 }
 
-// ---------- heatmap ----------
+// heatmap
 function renderHeat(){
   const R = D.L.filter(real), cnt = {}, rt = {}, ct = {};
   R.forEach(r=>{ const p=r.ta+'|'+r.sem, k=r.kat+'§'+p; cnt[k]=(cnt[k]||0)+1; rt[r.kat]=(rt[r.kat]||0)+1; ct[p]=(ct[p]||0)+1; });
@@ -741,7 +696,7 @@ function renderHeat(){
   $('hm').innerHTML = h;
 }
 
-// ---------- tombol ke atas & animasi ----------
+// tombol ke atas & animasi
 document.body.insertAdjacentHTML('beforeend','<button class="totop" id="toTop" type="button" aria-label="Kembali ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
 $('toTop').onclick = () => scrollTo({top:0, behavior:RM?'auto':'smooth'});
 let spyRaf = 0;
